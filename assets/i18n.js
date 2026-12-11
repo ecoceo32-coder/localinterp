@@ -4,6 +4,12 @@
 
   var EN = {
     /* nav */
+    'skip': 'Skip to content',
+    'nav.aria': 'Main menu',
+    'footer.nav.aria': 'Quick links',
+    'footer.links.aria': 'Policies and contact',
+    'strip.aria': 'Service summary',
+    'hp.label': 'Leave this field empty',
     'nav.services': 'Services',
     'nav.coverage': 'Cities',
     'nav.process': 'How it works',

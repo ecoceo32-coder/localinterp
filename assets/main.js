@@ -1,0 +1,244 @@
+/* LOCAL INTERP (로컬인터프) — site behaviour */
+(function () {
+  'use strict';
+
+  var FS_REQUEST = 'https://formspree.io/f/xdezepwl';
+  var FS_REGISTER = 'https://formspree.io/f/xaejelpp';
+
+  /* ---------- mobile menu ---------- */
+  var header = document.getElementById('site-header');
+  var toggle = document.getElementById('menu-toggle');
+  var nav = document.getElementById('primary-nav');
+
+  function closeMenu() {
+    if (!header) { return; }
+    header.classList.remove('is-open');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', window.LI_I18N && window.LI_I18N.get() === 'en' ? 'Open menu' : '메뉴 열기');
+    }
+  }
+
+  if (header && toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? (window.LI_I18N && window.LI_I18N.get() === 'en' ? 'Close menu' : '메뉴 닫기') : (window.LI_I18N && window.LI_I18N.get() === 'en' ? 'Open menu' : '메뉴 열기'));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target && e.target.tagName === 'A') { closeMenu(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeMenu(); }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 940) { closeMenu(); }
+    });
+  }
+
+  /* ---------- local clocks ---------- */
+  var clocks = Array.prototype.slice.call(document.querySelectorAll('[data-tz]'));
+  if (clocks.length) {
+    var fmt = {};
+    clocks.forEach(function (node) {
+      var tz = node.getAttribute('data-tz');
+      try {
+        fmt[tz] = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
+      } catch (e) {
+        fmt[tz] = null;
+      }
+    });
+    var renderClocks = function () {
+      var now = new Date();
+      clocks.forEach(function (node) {
+        var tz = node.getAttribute('data-tz');
+        if (!fmt[tz]) { node.textContent = '--:--'; return; }
+        node.textContent = fmt[tz].format(now);
+      });
+    };
+    renderClocks();
+    window.setInterval(renderClocks, 30000);
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reveals.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+
+  /* ---------- forms ---------- */
+  var COPY = {
+    ko: {
+      sending: '보내는 중입니다. 창을 닫지 말아 주세요.',
+      invalid: '필수 항목을 확인해 주세요.',
+      failed: '전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 02-3445-0599로 알려 주세요.',
+      sendingBtn: '보내는 중',
+      thanks: 'thanks.html'
+    },
+    en: {
+      sending: 'Sending your request. Please keep this window open.',
+      invalid: 'Please check the required fields.',
+      failed: 'We could not confirm the delivery. Please press once more. If it keeps failing, call 02-3445-0599.',
+      sendingBtn: 'Sending',
+      thanks: 'thanks.html'
+    }
+  };
+
+  function lang() {
+    return window.LI_I18N && window.LI_I18N.get() === 'en' ? 'en' : 'ko';
+  }
+
+  function digits(value) {
+    return String(value || '').replace(/[^0-9]/g, '');
+  }
+
+  function fieldOf(el) {
+    return el.closest ? el.closest('.field') : null;
+  }
+
+  function markInvalid(el, on) {
+    var wrap = fieldOf(el);
+    if (wrap) { wrap.classList.toggle('is-invalid', !!on); }
+    if (on) { el.setAttribute('aria-invalid', 'true'); } else { el.removeAttribute('aria-invalid'); }
+  }
+
+  function checkForm(form) {
+    var firstBad = null;
+    var controls = Array.prototype.slice.call(form.querySelectorAll('input, select, textarea'));
+    controls.forEach(function (el) {
+      if (el.type === 'hidden' || el.name === '_gotcha') { return; }
+      var bad = false;
+      if (el.type === 'checkbox') {
+        bad = el.required && !el.checked;
+      } else if (el.required && !String(el.value || '').trim()) {
+        bad = true;
+      } else if (el.type === 'email' && String(el.value || '').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) {
+        bad = true;
+      } else if (el.type === 'tel' && String(el.value || '').trim() && digits(el.value).length < 7) {
+        bad = true;
+      }
+      markInvalid(el, bad);
+      if (bad && !firstBad) { firstBad = el; }
+    });
+    return firstBad;
+  }
+
+  function collect(form) {
+    var body = new URLSearchParams();
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) { return; }
+      if (el.type === 'checkbox') {
+        if (el.checked) { body.append(el.name, '동의'); }
+        return;
+      }
+      if (el.type === 'submit' || el.type === 'button') { return; }
+      body.append(el.name, (el.value || '').trim());
+    });
+    var langNow = lang();
+    body.append('_language', langNow);
+    body.append('_page', window.location.href);
+    return body;
+  }
+
+  function setupForm(opts) {
+    var form = document.getElementById(opts.formId);
+    if (!form) { return; }
+    var statusEl = document.getElementById(opts.statusId);
+    var doneEl = document.getElementById(opts.doneId);
+    var submitBtn = document.getElementById(opts.submitId);
+    var label = submitBtn ? submitBtn.textContent : '';
+    var busy = false;
+
+    form.setAttribute('action', opts.endpoint);
+    form.setAttribute('method', 'post');
+
+    function setStatus(text, isError) {
+      if (!statusEl) { return; }
+      statusEl.textContent = text || '';
+      statusEl.classList.toggle('is-error', !!isError);
+    }
+
+    form.addEventListener('input', function (e) {
+      if (e.target && e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') {
+        markInvalid(e.target, false);
+      }
+      if (statusEl && statusEl.classList.contains('is-error')) { setStatus('', false); }
+    });
+    form.addEventListener('change', function (e) {
+      if (e.target && e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') {
+        markInvalid(e.target, false);
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) { return; }
+      var copy = COPY[lang()];
+      var bad = checkForm(form);
+      if (bad) {
+        setStatus(copy.invalid, true);
+        if (bad.focus) { bad.focus({ preventScroll: false }); }
+        return;
+      }
+
+      busy = true;
+      setStatus(copy.sending, false);
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = copy.sendingBtn; }
+
+      var controller = (typeof AbortController === 'function') ? new AbortController() : null;
+      var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
+
+      fetch(opts.endpoint, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          'Accept': 'application/json'
+        },
+        body: collect(form).toString(),
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        if (timer) { window.clearTimeout(timer); }
+        return res.text().then(function (text) {
+          var data = null;
+          try { data = JSON.parse(text); } catch (err) { data = null; }
+          if (res.ok && (!data || data.ok === true || String(data.success) === 'true')) { return true; }
+          throw new Error('submit_failed');
+        });
+      }).then(function () {
+        window.location.href = copy.thanks + '?type=' + opts.type;
+      }).catch(function () {
+        if (timer) { window.clearTimeout(timer); }
+        busy = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = label; }
+        setStatus(COPY[lang()].failed, true);
+      });
+    });
+
+    if (doneEl) { doneEl.hidden = true; }
+  }
+
+  setupForm({ formId: 'request-form', statusId: 'request-status', doneId: 'request-done', submitId: 'request-submit', endpoint: FS_REQUEST, type: 'request' });
+  setupForm({ formId: 'register-form-el', statusId: 'register-status', doneId: 'register-done', submitId: 'register-submit', endpoint: FS_REGISTER, type: 'register' });
+
+  /* keep menu aria label in sync with language */
+  document.addEventListener('li:lang', function (e) {
+    if (!toggle || !header) { return; }
+    var open = header.classList.contains('is-open');
+    var en = e.detail && e.detail.lang === 'en';
+    toggle.setAttribute('aria-label', open ? (en ? 'Close menu' : '메뉴 닫기') : (en ? 'Open menu' : '메뉴 열기'));
+  });
+})();

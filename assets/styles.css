@@ -186,7 +186,7 @@ li { list-style: none; }
 .strip-item { padding: 26px 22px 28px; border-left: 1px solid var(--line-soft); }
 .strip-item:first-child { border-left: 0; padding-left: 0; }
 .strip-item b { display: block; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.03em; color: var(--navy-800); }
-.strip-item b span { font-size: .84rem; font-weight: 700; color: var(--slate-500); margin-left: 3px; }
+.strip-item b span { font-size: .84rem; font-weight: 700; color: var(--slate-500); margin-left: 0; }
 .strip-item p { margin-top: 5px; font-size: .84rem; color: var(--slate-600); line-height: 1.55; }
 
 /* ---------- sections ---------- */

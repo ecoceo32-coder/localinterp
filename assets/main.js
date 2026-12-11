@@ -236,6 +236,10 @@
 
   /* keep menu aria label in sync with language */
   document.addEventListener('li:lang', function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll('.form-status'), function (el) {
+      el.textContent = '';
+      el.classList.remove('is-error');
+    });
     if (!toggle || !header) { return; }
     var open = header.classList.contains('is-open');
     var en = e.detail && e.detail.lang === 'en';

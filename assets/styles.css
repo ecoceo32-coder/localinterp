@@ -320,7 +320,9 @@ li { list-style: none; }
 .aside-list { margin-top: 26px; display: grid; gap: 14px; }
 .aside-list li { display: flex; gap: 12px; font-size: .9rem; color: var(--slate-700); line-height: 1.6; }
 .aside-list li b { display: block; color: var(--navy-800); font-weight: 700; }
-.aside-list li span { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--blue-50); color: var(--blue-600); display: grid; place-items: center; font-size: .72rem; font-weight: 800; }
+.aside-list li > span { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--blue-50); color: var(--blue-600); display: grid; place-items: center; font-size: .72rem; font-weight: 800; }
+.aside-list li div { min-width: 0; }
+.aside-list li div > span { display: block; }
 .aside-contact { margin-top: 30px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; font-size: .86rem; color: var(--slate-600); }
 .aside-contact b { display: block; color: var(--navy-800); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
 .aside-contact a { color: var(--blue-600); font-weight: 600; }

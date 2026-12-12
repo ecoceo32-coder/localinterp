@@ -56,8 +56,20 @@
 - 홈: https://localinterp.com/
 - 기업 통역 의뢰 폼: https://localinterp.com/#request
 - 통역사 무료 등록: https://localinterp.com/register.html
+- 블로그: https://localinterp.com/blog/
 - 개인정보처리방침: https://localinterp.com/privacy.html
 - 이용약관: https://localinterp.com/terms.html
+
+## 블로그 (실무 가이드)
+
+해외 전시회·출장·바이어 미팅에서 현지 통역을 준비하는 방법을 다룹니다. 각 글은 한국어 본문과 영문 요약(English summary), 표, 체크리스트, FAQ를 포함합니다.
+
+- 해외 전시회·박람회 현지 통역 섭외 실무 가이드: https://localinterp.com/blog/overseas-exhibition-interpreter-guide.html
+  - 섭외 시점(일반 8~12주 전, 대형 전시 2~3개월 전), 비용이 갈리는 기준, 통역사에게 넘길 준비물, 계약서에 남길 7개 항목, 당일 체크리스트.
+- 해외 출장 통역 동행 vs 현지 통역사 직접 매칭: https://localinterp.com/blog/local-vs-business-trip-interpreter-cost.html
+  - 통역사 동행 시 항공·숙박·체재비로 약 250만~350만원의 고정비가 추가되며, 총비용 기준으로는 2~5일 일정에서 현지 매칭이 약 40~55% 저렴합니다. 손익분기와 하이브리드 조합을 정리.
+- CES·유럽·동남아 바이어 미팅 전 통역 브리핑 5가지: https://localinterp.com/blog/ces-europe-asia-b2b-meeting-tips.html
+  - 미팅 목표 3줄, 용어집 30개, 숫자·조건 표, 지역별 대화 경향, 15분 리허설과 5분 디브리핑.
 
 ## 자주 묻는 질문 (요약)
 

@@ -4,7 +4,9 @@ import json, re, sys, pathlib
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-HTML_FILES = ["index.html", "register.html", "thanks.html", "privacy.html", "terms.html"]
+HTML_FILES = ["index.html", "register.html", "thanks.html", "privacy.html", "terms.html",
+              "blog/index.html", "blog/overseas-exhibition-interpreter-guide.html",
+              "blog/local-vs-business-trip-interpreter-cost.html", "blog/ces-europe-asia-b2b-meeting-tips.html"]
 
 problems = []
 notes = []
@@ -99,6 +101,15 @@ for name, (raw, c) in pages.items():
                         problems.append(f"{name}: FAQ question not visible on page: {plain}")
 
 # ---- internal links ----
+def page_relative(name, path):
+    """Resolve an href relative to the page's own directory, as a repo-relative path."""
+    base = (ROOT / name).parent
+    target = (base / path).resolve()
+    try:
+        return target.relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return None
+
 for name, (raw, c) in pages.items():
     for href in c.links:
         if href.startswith(("http://", "https://", "mailto:", "tel:")):
@@ -109,10 +120,15 @@ for name, (raw, c) in pages.items():
                 problems.append(f"{name}: anchor #{target} not found")
             continue
         path, _, frag = href.partition("#")
-        if path and not (ROOT / path).exists():
-            problems.append(f"{name}: link target {path} missing")
+        rel = None
+        if path:
+            candidate = path[:-1] if path.endswith("/") else path
+            rel = page_relative(name, candidate)
+            if rel is None or not (ROOT / rel).exists():
+                problems.append(f"{name}: link target {path} missing")
+                continue
         if frag:
-            other = path or name
+            other = rel if rel else name
             if other in pages and frag not in pages[other][1].ids:
                 problems.append(f"{name}: link {href} anchor missing in {other}")
 
@@ -122,6 +138,32 @@ for name, (raw, c) in pages.items():
     for m in emoji.finditer(raw):
         line = raw[: m.start()].count("\n") + 1
         problems.append(f"{name}: possible emoji/pictograph {m.group()!r} at line {line}")
+
+# ---- blog coverage ----
+sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+for slug in ("blog/", "blog/overseas-exhibition-interpreter-guide.html",
+             "blog/local-vs-business-trip-interpreter-cost.html",
+             "blog/ces-europe-asia-b2b-meeting-tips.html"):
+    if f"https://localinterp.com/{slug}" not in sitemap:
+        problems.append(f"sitemap.xml missing https://localinterp.com/{slug}")
+    if f"https://localinterp.com/{slug}" not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
+        problems.append(f"llms.txt missing https://localinterp.com/{slug}")
+blog_index = pages["blog/index.html"][0]
+if "Blog" not in blog_index or "ItemList" not in blog_index:
+    problems.append("blog/index.html missing Blog/ItemList JSON-LD")
+for name in pages:
+    if name.startswith("blog/") and name != "blog/index.html":
+        raw, c = pages[name]
+        types = []
+        for blob in c.jsonld:
+            try:
+                data = json.loads(blob)
+            except Exception:
+                continue
+            types += [g.get("@type") for g in data.get("@graph", [])]
+        for need in ("BlogPosting", "FAQPage", "BreadcrumbList"):
+            if need not in types:
+                problems.append(f"{name}: missing {need} JSON-LD")
 
 # ---- required SEO files ----
 for f in ("sitemap.xml", "robots.txt", "llms.txt", ".nojekyll", "assets/og-image.png", "assets/favicon.svg", "assets/styles.css", "assets/main.js", "assets/i18n.js"):

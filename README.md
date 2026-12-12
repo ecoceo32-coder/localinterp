@@ -62,3 +62,14 @@ python3 _tools/make_assets.py    # OG 이미지·파비콘 재생성
   - `www` CNAME: `ecoceo32-coder.github.io.`
 - 저장소 `CNAME` 파일 = `localinterp.com`, Pages 커스텀 도메인 + Enforce HTTPS
 - canonical·og:url·og:image·JSON-LD·sitemap·robots·llms의 모든 URL은 `https://localinterp.com` 기준
+
+## 디자인 리뉴얼·블로그 (2026-12-12)
+
+- 톤: 화이트·코발트(`--cobalt #1f5bd8`)·네이비. 카드 반경 20px, 여백 100px, 본문 `word-break: keep-all`.
+- 브랜드: `globaltrans.co.kr`의 글로벌번역 로고(`assets/img/globaltrans-logo.png` 1x/2x/3x)를 헤더·히어로·푸터에 결합.
+- 이미지: `assets/img/exhibition-*`(전시 부스), `headset-*`(원격 통역), `meeting-*`(비즈니스 미팅). 각각 JPEG+WebP 640/1000/1298(1600) 3종. OG는 `assets/img/og-localinterp.jpg`.
+- 홈 섹션: 히어로(4:3 비주얼 + 현지 시각 카드 + 3장 자동 전환) → 지표 → 현장(파노라마+2카드) → 서비스 → 거점 → 진행 → 요금 → 블로그 → 등록 밴드 → 의뢰 폼 → FAQ.
+- 블로그: `blog/index.html` + 실무 아티클 3편. 각 글에 `BlogPosting`·`FAQPage`·`BreadcrumbList` JSON-LD, 표, 체크리스트, 영문 요약. 내비게이션 `블로그`(EN `Blog`).
+- 검사기(`_tools/check_static.py`)가 블로그 페이지까지 포함하며, 내부 링크는 페이지 위치 기준 상대경로로 해석합니다.
+- 스크린샷: `LD_LIBRARY_PATH=/workspace/scratch/chromelibs/usr/lib/x86_64-linux-gnu python3 _tools/shoot.py <출력폴더>` (Playwright, 로컬 서버 자동 기동).
+- 라이브: HTTP 200 확인(홈·블로그 목록·글 3편·register·자산). HTTPS 인증서는 10:15 기준 GitHub Pages 자동 발급 대기(`https_certificate: null`), 도메인 DNS는 정상.

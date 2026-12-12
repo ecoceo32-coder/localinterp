@@ -185,7 +185,7 @@ for name in ("index.html", "register.html"):
 # ---- required content ----
 index_raw = pages["index.html"][0]
 for token in ("Organization", "Service", "FAQPage", "BreadcrumbList",
-              "localinterp.com", "211-08-02448", "02-3445-0599", "ecoceo32@gmail.com",
+              "localinterp.com", "211-08-02448", "02-3445-0599", "info@localinterp.com",
               "정주필", "2012-서울서초-1425호", "18,000", "190,000", "1,200,000", "200명"):
     if token not in index_raw and token not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
         problems.append(f"required content missing: {token}")

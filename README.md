@@ -47,6 +47,13 @@ python3 _tools/check_static.py   # 키 사전·JSON-LD·링크·이모지·필�
 python3 _tools/make_assets.py    # OG 이미지·파비콘 재생성
 ```
 
+`_tools/preview.html`은 반응형 확인용 하네스입니다(`noindex`). `?w=390&h=844&y=0`처럼 폭·높이·스크롤 위치를 지정해 해당 폭의 뷰포트를 iframe으로 렌더링합니다.
+
+## 배포 이력
+
+- 2026-12-12: 최초 배포(커밋 ec4d745) 후 의뢰 섹션 레이아웃, 단위 간격, EN 접근성 라벨, 현지 시각 카드 다국어 순으로 수정·재배포
+- 라이브 검증: 5개 페이지·정적 자산 HTTP 200, JSON-LD 파싱 정상, Formspree 두 폼 실제 제출 → 알림 메일 수신 확인(테스트 제출은 대시보드에서 삭제)
+
 ## 도메인 연결 시 바꿀 것
 
 1. `CNAME` 파일에 `localinterp.com` (현재는 넣지 않음 — Pages 기본 주소 사용)

@@ -29,6 +29,10 @@
     'hero.cta2': 'Join as an interpreter',
     'hero.note': 'Phase 1: tailored quotes based on your city and schedule.',
     'clock.title': 'Local time',
+    'clock.ny': 'New York<small>뉴욕</small>',
+    'clock.lon': 'London<small>런던</small>',
+    'clock.tyo': 'Tokyo<small>도쿄</small>',
+    'clock.dxb': 'Dubai<small>두바이</small>',
     'clock.foot': 'Current time in the cities where our interpreters work. We arrange assignments around local business hours.',
 
     /* strip */

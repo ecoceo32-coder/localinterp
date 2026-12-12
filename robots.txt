@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # LOCAL INTERP (로컬인터프) — 해외 현지 통역 매칭
-Sitemap: https://ecoceo32-coder.github.io/localinterp/sitemap.xml
+Sitemap: https://localinterp.com/sitemap.xml

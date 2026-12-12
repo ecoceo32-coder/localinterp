@@ -7,7 +7,7 @@
 - 주소: 서울시 서초구 강남대로 365, 1709호
 - 연락처: 02-3445-0599 · ecoceo32@gmail.com
 - 슬로건: 해외 현지 통역, 한 번에 연결하다. / Your Local Interpreter, Anywhere.
-- 웹사이트: https://ecoceo32-coder.github.io/localinterp/ (정식 도메인 예정: https://localinterp.com)
+- 웹사이트: https://localinterp.com/
 - 현재 단계: Phase 1 (기업 맞춤 견적·직접 매칭). Phase 2에서 크레딧·패스 셀프 매칭 플랫폼 예정.
 
 ## 무엇을 하는가
@@ -53,11 +53,11 @@
 
 ## 주요 페이지
 
-- 홈: https://ecoceo32-coder.github.io/localinterp/
-- 기업 통역 의뢰 폼: https://ecoceo32-coder.github.io/localinterp/#request
-- 통역사 무료 등록: https://ecoceo32-coder.github.io/localinterp/register.html
-- 개인정보처리방침: https://ecoceo32-coder.github.io/localinterp/privacy.html
-- 이용약관: https://ecoceo32-coder.github.io/localinterp/terms.html
+- 홈: https://localinterp.com/
+- 기업 통역 의뢰 폼: https://localinterp.com/#request
+- 통역사 무료 등록: https://localinterp.com/register.html
+- 개인정보처리방침: https://localinterp.com/privacy.html
+- 이용약관: https://localinterp.com/terms.html
 
 ## 자주 묻는 질문 (요약)
 

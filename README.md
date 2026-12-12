@@ -3,9 +3,9 @@
 해외 현지 통역 매칭 서비스 로컬인터프의 Phase 1 공식 홈페이지입니다.
 운영사: 글로벌씨엔에스 (대표 정주필, 사업자등록번호 211-08-02448)
 
-- 라이브(현재): https://ecoceo32-coder.github.io/localinterp/
-- 정식 도메인(예정): https://localinterp.com
-- 저장소: ecoceo32-coder/localinterp (GitHub Pages, `main` 브랜치 루트 배포)
+- 라이브: https://localinterp.com/ (커스텀 도메인, 가비아 등록·DNS → GitHub Pages)
+- 이전 주소: https://ecoceo32-coder.github.io/localinterp/ (GitHub Pages가 localinterp.com으로 리디렉션)
+- 저장소: ecoceo32-coder/localinterp (GitHub Pages, `main` 브랜치 루트 배포, `CNAME` = localinterp.com)
 
 ## 페이지
 
@@ -54,8 +54,10 @@ python3 _tools/make_assets.py    # OG 이미지·파비콘 재생성
 - 2026-12-12: 최초 배포(커밋 ec4d745) 후 의뢰 섹션 레이아웃, 단위 간격, EN 접근성 라벨, 현지 시각 카드 다국어 순으로 수정·재배포
 - 라이브 검증: 5개 페이지·정적 자산 HTTP 200, JSON-LD 파싱 정상, Formspree 두 폼 실제 제출 → 알림 메일 수신 확인(테스트 제출은 대시보드에서 삭제)
 
-## 도메인 연결 시 바꿀 것
+## 도메인 (2026-12-12 연결)
 
-1. `CNAME` 파일에 `localinterp.com` (현재는 넣지 않음 — Pages 기본 주소 사용)
-2. `index.html`·`register.html`·`privacy.html`·`terms.html`의 `canonical`, `og:url`, `og:image`
-3. `sitemap.xml`, `robots.txt`, `llms.txt`의 URL
+- 가비아 등록 `localinterp.com` → GitHub Pages
+  - `@` A: `185.199.108.153` · `185.199.109.153` · `185.199.110.153` · `185.199.111.153`
+  - `www` CNAME: `ecoceo32-coder.github.io.`
+- 저장소 `CNAME` 파일 = `localinterp.com`, Pages 커스텀 도메인 + Enforce HTTPS
+- canonical·og:url·og:image·JSON-LD·sitemap·robots·llms의 모든 URL은 `https://localinterp.com` 기준

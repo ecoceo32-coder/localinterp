@@ -17,6 +17,8 @@
     'nav.faq': 'FAQ',
     'nav.blog': 'Blog',
     'nav.register': 'Interpreters',
+    'nav.roster': 'Interpreter roster',
+    'crumb.roster': 'Interpreter roster',
     'header.cta': 'Request',
     'header.request': 'Request',
     'menu.aria': 'Open menu',
@@ -90,6 +92,7 @@
     'coverage.kicker': 'Global coverage',
     'coverage.h2': 'In the city you need,<br>an interpreter from that city.',
     'coverage.sub': 'We connect interpreters in the cities companies travel to for exhibitions, buyer meetings and site inspections. Where available we pair a local-language interpreter with a Korean-speaking one.',
+    'coverage.roster': 'See the interpreter roster',
     'coverage.foot': '<strong>Missing your city?</strong> Ask us and we will check whether we can secure an interpreter there.',
     'region.americas': 'Americas <span>6 cities</span>',
     'region.europe': 'Europe <span>5 cities</span>',
@@ -226,6 +229,7 @@
     'reqform.done.h4': 'Your request has been received.',
     'reqform.done.p': 'Our manager will review the conditions and reply by email within one business day. For urgent schedules, call 02-3445-0599.',
     'reqform.done.cta': 'Register as an interpreter',
+    'country.kr': 'Korea',
     'country.us': 'United States',
     'country.de': 'Germany',
     'country.es': 'Spain',
@@ -350,7 +354,43 @@
     'career.a': 'Under 1 year',
     'career.b': '1–3 years',
     'career.c': '3–5 years',
-    'career.d': '5 years or more'
+    'career.d': '5 years or more',
+    /* roster (통역사 현황) */
+    'reqform.prefill': 'The country, city and language you selected are filled in below. Just add your dates.',
+    'roster.kicker': 'Interpreter roster',
+    'roster.h1a': 'Local interpreters by',
+    'roster.h1b': 'country and city',
+    'roster.lead': 'Exhibition booths, buyer meetings, plant audits, technical and conference assignments. Check the country, city, languages, specialities and experience first, then send a request. Names are masked and contact details are never published.',
+    'roster.unit.people': '',
+    'roster.unit.countries': '',
+    'roster.unit.cities': '',
+    'roster.unit.langs': '',
+    'roster.stat.people': 'registered & reviewed',
+    'roster.stat.countries': 'countries',
+    'roster.stat.cities': 'cities & regions',
+    'roster.stat.langs': 'languages',
+    'roster.updated': 'Updated 13 December 2026',
+    'roster.tabs.aria': 'Filter by country',
+    'roster.search.label': 'Search experience and field',
+    'roster.city.label': 'City',
+    'roster.lang.label': 'Language',
+    'roster.verified': 'Resume verified only',
+    'roster.reset': 'Reset filters',
+    'roster.empty': 'No interpreter matches these filters. Change the search or filters, or write the city and language you need in the request form below.',
+    'roster.note': 'Names are masked for privacy; phone numbers, emails, messenger IDs and dates of birth are never published. Once a match is agreed, our manager confirms availability and terms and connects you. Career summaries are drawn from submitted documents and limited to what can be published.',
+    'roster.cta': 'Request a quote',
+    'guides.kicker': 'Country & city guide',
+    'guides.h2': 'Which city, and which kind of interpreting',
+    'guides.sub': 'Each country asks for different kinds of interpreting, and local interpreters make sense for different reasons. Here is how the main exhibition and business hubs compare. Pick a country tab and its guide appears above the list.',
+    'guide.demand': 'Typical requests',
+    'guide.merit': 'Why use local interpreters',
+    'guide.more': 'See the full country guide',
+    'faq.kicker': 'FAQ',
+    'rosterfaq.h2': 'About the roster and matching',
+    'rosterfaq.foot': '<strong>You can request a city that is not listed.</strong> Write the city and dates in the request form and we will check local availability and reply.',
+    'rosterband.h2': 'You do not need settled terms to start.',
+    'rosterband.p': 'Tell us the city, the dates and the language you need. We reply with candidate interpreters and a quote. Interpreters can register free and appear on this page.',
+    'rosterband.note': 'Reply within one business day · no registration fee',
   };
 
   var PLACEHOLDERS = {
@@ -431,7 +471,8 @@
     var titles = {
       '/': ['로컬인터프 LOCAL INTERP | 해외 현지 통역, 한 번에 연결하다', 'LOCAL INTERP | Your Local Interpreter, Anywhere'],
       '/index.html': ['로컬인터프 LOCAL INTERP | 해외 현지 통역, 한 번에 연결하다', 'LOCAL INTERP | Your Local Interpreter, Anywhere'],
-      '/register.html': ['통역사 무료 등록 | 로컬인터프 LOCAL INTERP', 'Join as an interpreter, free | LOCAL INTERP']
+      '/register.html': ['통역사 무료 등록 | 로컬인터프 LOCAL INTERP', 'Join as an interpreter, free | LOCAL INTERP'],
+      '/roster.html': ['국가·도시별 현지 통역사 현황 | 로컬인터프 LOCAL INTERP', 'Local interpreters by country and city | LOCAL INTERP']
     };
     var path = window.location.pathname.replace(/\/$/, '/');
     var entry = titles[path] || titles[path.replace(/\/$/, '')] || null;

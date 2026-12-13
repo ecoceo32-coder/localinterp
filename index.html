@@ -68,6 +68,7 @@
     <nav class="nav" id="primary-nav" aria-label="주 메뉴" data-i18n-aria="nav.aria">
       <a href="#services" data-i18n="nav.services">서비스</a>
       <a href="#coverage" data-i18n="nav.coverage">거점 도시</a>
+      <a href="roster.html" data-i18n="nav.roster">통역사 현황</a>
       <a href="#process" data-i18n="nav.process">진행 방식</a>
       <a href="#pricing" data-i18n="nav.pricing">요금</a>
       <a href="blog/" data-i18n="nav.blog">블로그</a>
@@ -305,6 +306,9 @@
       </div>
 
       <p class="coverage-foot reveal" data-i18n-html="coverage.foot"><strong>목록에 없는 도시도 문의해 주세요.</strong> 현지 통역사 확보 가능 여부를 확인해 회신합니다.</p>
+      <div class="coverage-action reveal">
+        <a class="btn btn-outline" href="roster.html" data-i18n="coverage.roster">통역사 현황 보기</a>
+      </div>
     </div>
   </section>
 
@@ -455,6 +459,7 @@
         <form id="request-form" action="#" method="post" novalidate>
           <h3 data-i18n="reqform.h3">기업 통역 의뢰서</h3>
           <p class="form-hint" data-i18n="reqform.hint">필수 항목 5개만 입력해도 접수됩니다. 나머지는 담당자가 확인하며 채워 드립니다.</p>
+          <p class="prefill-note" id="request-prefill" hidden><span data-i18n="reqform.prefill">선택하신 국가·도시·언어가 아래에 입력되었습니다. 일정만 추가해 주세요.</span></p>
           <div class="field-grid">
             <div class="field">
               <label for="r-company" data-i18n="reqform.company">회사명 <span class="req">필수</span></label>
@@ -480,6 +485,7 @@
               <label for="r-country" data-i18n="reqform.country">희망 국가 <span class="req">필수</span></label>
               <select id="r-country" name="희망 국가" required>
                 <option value="" data-i18n="reqform.select">선택해 주세요</option>
+                <option value="한국" data-i18n="country.kr">한국</option>
                 <option value="미국" data-i18n="country.us">미국</option>
                 <option value="독일" data-i18n="country.de">독일</option>
                 <option value="스페인" data-i18n="country.es">스페인</option>
@@ -600,6 +606,7 @@
       <nav class="footer-nav" aria-label="바로가기" data-i18n-aria="footer.nav.aria">
         <a href="#services" data-i18n="nav.services">서비스</a>
         <a href="#coverage" data-i18n="nav.coverage">거점 도시</a>
+      <a href="roster.html" data-i18n="nav.roster">통역사 현황</a>
         <a href="#process" data-i18n="nav.process">진행 방식</a>
         <a href="#pricing" data-i18n="nav.pricing">요금</a>
         <a href="blog/" data-i18n="nav.blog">블로그</a>

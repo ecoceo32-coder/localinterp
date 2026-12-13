@@ -292,6 +292,48 @@
   setupForm({ formId: 'request-form', statusId: 'request-status', doneId: 'request-done', submitId: 'request-submit', endpoint: FORM_AJAX, type: 'request' });
   setupForm({ formId: 'register-form-el', statusId: 'register-status', doneId: 'register-done', submitId: 'register-submit', endpoint: FORM_AJAX, type: 'register' });
 
+  /* ---------- roster → request form prefill ---------- */
+  (function prefillRequest() {
+    var form = document.getElementById('request-form');
+    if (!form) { return; }
+    var params = new URLSearchParams(window.location.search);
+    var country = params.get('region') || '';
+    var city = params.get('city') || '';
+    var langPair = params.get('lang') || '';
+    var field = params.get('field') || '';
+    var filled = false;
+
+    function setSelect(id, value) {
+      var el = document.getElementById(id);
+      if (!el || !value) { return; }
+      var match = Array.prototype.filter.call(el.options, function (o) { return o.value === value || o.textContent.trim() === value; })[0];
+      if (match) { el.value = match.value; filled = true; }
+    }
+
+    function setInput(id, value) {
+      var el = document.getElementById(id);
+      if (!el || !value || el.value) { return; }
+      el.value = value;
+      filled = true;
+    }
+
+    var parts = langPair.split('·').filter(Boolean);
+    var others = parts.filter(function (item) { return item !== '한국어'; });
+    var pair = others.length ? '한국어 ↔ ' + others.join('·') : parts.join('·');
+
+    setSelect('r-country', country);
+    setInput('r-city', city);
+    setInput('r-lang', pair);
+    setSelect('r-field', field);
+
+    if (filled) {
+      var note = document.getElementById('request-prefill');
+      if (note) { note.hidden = false; }
+      var countryEl = document.getElementById('r-country');
+      if (countryEl) { markInvalid(countryEl, false); }
+    }
+  })();
+
   /* keep menu aria label in sync with language */
   document.addEventListener('li:lang', function (e) {
     Array.prototype.forEach.call(document.querySelectorAll('.form-status'), function (el) {

@@ -281,7 +281,6 @@ for g in GUIDES:
 nav_items = [
     ("index.html#services", "nav.services", "서비스"),
     ("index.html#coverage", "nav.coverage", "거점 도시"),
-    ("roster.html", "nav.roster", "통역사 현황"),
     ("index.html#process", "nav.process", "진행 방식"),
     ("index.html#pricing", "nav.pricing", "요금"),
     ("blog/", "nav.blog", "블로그"),
@@ -312,7 +311,7 @@ html = f'''<!DOCTYPE html>
 <title>{esc(head_title)}</title>
 <meta name="description" content="{esc(head_desc)}">
 <meta name="keywords" content="현지 통역사, 국가별 통역사, 도시별 통역사, 뉴욕 통역, 달라스 통역, 도쿄 통역, 호치민 통역, 타이베이 통역, 타오위안 통역, 두바이 통역, 마드리드 통역, 마닐라 통역, 서울 통역, 부산 통역, 대구 통역, 전시회 통역, 공장 실사 통역, 바이어 미팅 통역">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="noindex, nofollow">
 <meta name="author" content="글로벌씨엔에스">
 <link rel="canonical" href="{BASE}/roster.html">
 <meta name="theme-color" content="#ffffff">

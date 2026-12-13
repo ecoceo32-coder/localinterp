@@ -17,16 +17,18 @@
 | `privacy.html` | 개인정보처리방침 |
 | `terms.html` | 이용약관 |
 
-## 폼 (Formspree)
+## 폼 (FormSubmit)
 
 | 폼 | 엔드포인트 | 알림 |
 |---|---|---|
-| 로컬인터프 기업 통역 의뢰 | `https://formspree.io/f/xdezepwl` | 계정 메일 (별칭 → ecoceo32@gmail.com) |
-| 로컬인터프 통역사 무료 등록 | `https://formspree.io/f/xaejelpp` | 위와 같음 |
+| 로컬인터프 기업 통역 의뢰 | `https://formsubmit.co/ajax/ecoceo32@gmail.com` | ecoceo32@gmail.com (제목 `[LOCAL INTERP] 통역사 견적·매칭 의뢰`) |
+| 로컬인터프 통역사 무료 등록 | `https://formsubmit.co/ajax/ecoceo32@gmail.com` | ecoceo32@gmail.com (제목 `[LOCAL INTERP] 통역사 무료 등록`) |
 
-- 두 엔드포인트는 공개 값이며 `assets/main.js`의 `FS_REQUEST` / `FS_REGISTER`에 있습니다.
-- 제출은 `fetch` POST + `Accept: application/json`으로 보내고, 성공하면 `thanks.html?type=...`로 이동합니다. 실패하면 폼 아래에 오류 문구를 보여 주고 다시 누를 수 있게 둡니다.
-- 계정 정보(이메일·비밀번호)는 저장소에 적지 않습니다. 금고의 `FORMSPREE_LOCALINTERP_PASSWORD` 참고.
+- 백엔드는 FormSubmit(https://formsubmit.co)이다. 계정 가입이 필요 없고 접수 건수 제한이 없어 기존 Formspree 무료 한도(월 50건)를 대체한다(2026-12-13 교체).
+- 두 폼은 같은 주소로 보내고 hidden `_subject` 값으로 구분한다(`_template=table`, 허니팟 `_honey`, `_replyto`는 신청자 이메일).
+- 주소는 `assets/main.js`의 `FORM_ACTION`(자바스크립트 꺼짐 대비 기본 전송) / `FORM_AJAX`(화면 전환 없는 전송)에 있다.
+- 제출은 `fetch` POST + `Accept: application/json`으로 보내고, 성공(`{"success":"true"}`)하면 `thanks.html?type=...`로 이동한다. 실패하면 폼 아래에 오류 문구를 보여 주고 다시 누를 수 있게 둔다.
+- 주의: FormSubmit은 수신 주소의 1회 활성화 확인이 필요하고, 스팸 필터가 시험 문구를 스팸으로 보낼 수 있다. 2026-12-08에는 FormSubmit 장애(Cloudflare 521)로 다른 사이트 폼이 잠시 멈춘 이력이 있다.
 
 ## 다국어 (KO / EN)
 

@@ -2,8 +2,11 @@
 (function () {
   'use strict';
 
-  var FS_REQUEST = 'https://formspree.io/f/xdezepwl';
-  var FS_REGISTER = 'https://formspree.io/f/xaejelpp';
+  /* 폼 백엔드: FormSubmit(https://formsubmit.co) — 무료, 접수 건수 제한 없음.
+     두 폼 모두 같은 주소로 보내고 hidden _subject 값으로 등록/의뢰를 구분한다.
+     FORM_ACTION은 자바스크립트가 꺼진 브라우저의 기본 전송용, FORM_AJAX는 화면 전환 없는 전송용. */
+  var FORM_ACTION = 'https://formsubmit.co/ecoceo32@gmail.com';
+  var FORM_AJAX = 'https://formsubmit.co/ajax/ecoceo32@gmail.com';
 
   /* ---------- mobile menu ---------- */
   var header = document.getElementById('site-header');
@@ -166,7 +169,7 @@
     var firstBad = null;
     var controls = Array.prototype.slice.call(form.querySelectorAll('input, select, textarea'));
     controls.forEach(function (el) {
-      if (el.type === 'hidden' || el.name === '_gotcha') { return; }
+      if (el.type === 'hidden' || el.name === '_honey') { return; }
       var bad = false;
       if (el.type === 'checkbox') {
         bad = el.required && !el.checked;
@@ -194,22 +197,27 @@
       if (el.type === 'submit' || el.type === 'button') { return; }
       body.append(el.name, (el.value || '').trim());
     });
+    var mail = form.querySelector('input[type="email"]');
+    if (mail && String(mail.value || '').trim()) {
+      body.append('_replyto', String(mail.value).trim());
+    }
     var langNow = lang();
-    body.append('_language', langNow);
-    body.append('_page', window.location.href);
+    body.append('언어', langNow === 'en' ? 'English' : '한국어');
+    body.append('보낸 페이지', window.location.href);
     return body;
   }
 
   function setupForm(opts) {
     var form = document.getElementById(opts.formId);
     if (!form) { return; }
+    var endpoint = opts.endpoint || FORM_AJAX;
     var statusEl = document.getElementById(opts.statusId);
     var doneEl = document.getElementById(opts.doneId);
     var submitBtn = document.getElementById(opts.submitId);
     var label = submitBtn ? submitBtn.textContent : '';
     var busy = false;
 
-    form.setAttribute('action', opts.endpoint);
+    form.setAttribute('action', FORM_ACTION);
     form.setAttribute('method', 'post');
 
     function setStatus(text, isError) {
@@ -248,7 +256,7 @@
       var controller = (typeof AbortController === 'function') ? new AbortController() : null;
       var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
 
-      fetch(opts.endpoint, {
+      fetch(endpoint, {
         method: 'POST',
         mode: 'cors',
         credentials: 'omit',
@@ -279,8 +287,8 @@
     if (doneEl) { doneEl.hidden = true; }
   }
 
-  setupForm({ formId: 'request-form', statusId: 'request-status', doneId: 'request-done', submitId: 'request-submit', endpoint: FS_REQUEST, type: 'request' });
-  setupForm({ formId: 'register-form-el', statusId: 'register-status', doneId: 'register-done', submitId: 'register-submit', endpoint: FS_REGISTER, type: 'register' });
+  setupForm({ formId: 'request-form', statusId: 'request-status', doneId: 'request-done', submitId: 'request-submit', endpoint: FORM_AJAX, type: 'request' });
+  setupForm({ formId: 'register-form-el', statusId: 'register-status', doneId: 'register-done', submitId: 'register-submit', endpoint: FORM_AJAX, type: 'register' });
 
   /* keep menu aria label in sync with language */
   document.addEventListener('li:lang', function (e) {

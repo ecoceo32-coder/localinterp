@@ -172,7 +172,7 @@ for f in ("sitemap.xml", "robots.txt", "llms.txt", ".nojekyll", "assets/og-image
 
 # ---- forms wired ----
 js = (ROOT / "assets" / "main.js").read_text(encoding="utf-8")
-for ep in ("https://formspree.io/f/xdezepwl", "https://formspree.io/f/xaejelpp"):
+for ep in ("https://formsubmit.co/ecoceo32@gmail.com", "https://formsubmit.co/ajax/ecoceo32@gmail.com"):
     if ep not in js:
         problems.append(f"endpoint {ep} not present in main.js")
 if "mailto:" in js:
@@ -185,10 +185,22 @@ for name in ("index.html", "register.html"):
 # ---- required content ----
 index_raw = pages["index.html"][0]
 for token in ("Organization", "Service", "FAQPage", "BreadcrumbList",
-              "localinterp.com", "211-08-02448", "02-3445-0599", "info@localinterp.com",
+              "localinterp.com", "211-08-02448", "info@localinterp.com",
               "정주필", "2012-서울서초-1425호", "18,000", "190,000", "1,200,000", "200명"):
     if token not in index_raw and token not in (ROOT / "llms.txt").read_text(encoding="utf-8"):
         problems.append(f"required content missing: {token}")
+
+# ---- no phone contact anywhere (2026-12-13 정주필 님 지시) ----
+PHONE_RE = re.compile(r"02[\s-]?\d{3,4}[\s-]?\d{4}|tel:")
+scan = [ROOT / "llms.txt", ROOT / "assets" / "main.js", ROOT / "assets" / "i18n.js",
+        ROOT / "assets" / "roster.js"]
+scan += sorted(ROOT.glob("*.html")) + sorted((ROOT / "blog").glob("*.html"))
+for p in scan:
+    if not p.exists():
+        continue
+    txt = p.read_text(encoding="utf-8")
+    for m in PHONE_RE.finditer(txt):
+        problems.append(f"{p.relative_to(ROOT)}: phone contact must be removed ({m.group()!r})")
 
 # ---- html sanity ----
 for name, (raw, c) in pages.items():

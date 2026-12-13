@@ -41,7 +41,7 @@ def demand_field(person):
 country_counts = {}
 for p in PEOPLE:
     country_counts[p["country"]] = country_counts.get(p["country"], 0) + 1
-country_order = ["한국", "미국", "베트남", "대만", "아랍에미리트", "스페인", "일본", "필리핀"]
+country_order = ["한국", "미국", "베트남", "대만", "일본", "아랍에미리트", "스페인", "필리핀", "인도네시아"]
 country_order = [c for c in country_order if c in country_counts]
 
 city_counts = {}
@@ -208,7 +208,6 @@ jsonld = {
             "url": f"{BASE}/",
             "logo": f"{BASE}/assets/favicon.svg",
             "email": "info@localinterp.com",
-            "telephone": "+82-2-3445-0599",
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "서울시 서초구 강남대로 365, 1709호",
@@ -234,7 +233,7 @@ jsonld = {
             "name": "국가·도시별 현지 통역사 매칭",
             "serviceType": "해외 현지 통역사 섭외·매칭",
             "provider": {"@id": f"{BASE}/#org"},
-            "description": "미국 뉴욕·달라스, 일본 도쿄, 베트남 호치민, 대만 타이베이·타오위안, 아랍에미리트 두바이, 스페인 마드리드, 필리핀 마닐라, 한국 서울·부산·대구에서 전시회·바이어 미팅·공장 실사·기술 통역을 수행하는 현지 통역사를 연결합니다.",
+            "description": "미국 뉴욕·달라스, 일본 도쿄, 베트남 호치민, 대만 타이베이·타오위안, 아랍에미리트 두바이, 스페인 마드리드, 필리핀 마닐라, 인도네시아 자카르타, 한국 서울·부산·대구에서 전시회·바이어 미팅·공장 실사·기술 통역을 수행하는 현지 통역사를 연결합니다.",
             "areaServed": area_served,
             "availableLanguage": sorted({l for p in PEOPLE for l in p["langs"] if l != "언어 확인 중"}),
             "offers": {
@@ -297,8 +296,8 @@ footer_nav_html = "\n".join(
 
 head_title = "국가·도시별 현지 통역사 현황 | 로컬인터프 LOCAL INTERP"
 head_desc = (
-    "미국 뉴욕·달라스, 일본 도쿄, 베트남 호치민, 대만 타이베이·타오위안, UAE 두바이, "
-    "스페인 마드리드, 필리핀 마닐라, 한국 서울·부산·대구에서 활동하는 현지 통역사 36명의 "
+    f"미국 뉴욕·달라스, 일본 도쿄, 베트남 호치민, 대만 타이베이·타오위안, UAE 두바이, "
+    f"스페인 마드리드, 필리핀 마닐라, 인도네시아 자카르타, 한국 서울·경기·부산·대구에서 활동하는 현지 통역사 {total}명의 "
     "국가·도시·언어·전문 분야·경력 현황. 전시회 부스, 바이어 미팅, 공장 실사, 기술·국제회의 통역을 "
     "지역 시세로 견적합니다. 연락처는 비공개, 견적·매칭은 로컬인터프로 문의하세요."
 )
@@ -310,7 +309,7 @@ html = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(head_title)}</title>
 <meta name="description" content="{esc(head_desc)}">
-<meta name="keywords" content="현지 통역사, 국가별 통역사, 도시별 통역사, 뉴욕 통역, 달라스 통역, 도쿄 통역, 호치민 통역, 타이베이 통역, 타오위안 통역, 두바이 통역, 마드리드 통역, 마닐라 통역, 서울 통역, 부산 통역, 대구 통역, 전시회 통역, 공장 실사 통역, 바이어 미팅 통역">
+<meta name="keywords" content="현지 통역사, 국가별 통역사, 도시별 통역사, 뉴욕 통역, 달라스 통역, 도쿄 통역, 호치민 통역, 타이베이 통역, 타오위안 통역, 두바이 통역, 마드리드 통역, 마닐라 통역, 자카르타 통역, 인도네시아 통역, 서울 통역, 경기 통역, 부산 통역, 대구 통역, 전시회 통역, 공장 실사 통역, 바이어 미팅 통역">
 <meta name="robots" content="noindex, nofollow">
 <meta name="author" content="글로벌씨엔에스">
 <link rel="canonical" href="{BASE}/roster.html">
@@ -328,7 +327,7 @@ html = f'''<!DOCTYPE html>
 <meta property="og:image:alt" content="국가·도시별 현지 통역사 현황 — LOCAL INTERP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="국가·도시별 현지 통역사 현황 | LOCAL INTERP">
-<meta name="twitter:description" content="뉴욕·달라스·도쿄·호치민·타이베이·두바이·마드리드·마닐라·서울·부산 현지 통역사 {total}명 현황.">
+<meta name="twitter:description" content="뉴욕·달라스·도쿄·호치민·타이베이·두바이·마드리드·마닐라·자카르타·서울·부산 현지 통역사 {total}명 현황.">
 <meta name="twitter:image" content="{BASE}/assets/img/og-localinterp.jpg">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
@@ -494,7 +493,6 @@ html = f'''<!DOCTYPE html>
       <span data-i18n="biz.reg">사업자등록번호 211-08-02448</span>
       <span data-i18n="biz.mail-order">통신판매업신고 제 2012-서울서초-1425호</span>
       <span data-i18n="biz.addr">서울시 서초구 강남대로 365, 1709호</span>
-      <span>Tel <a href="tel:+82234450599">02-3445-0599</a></span>
       <span>E-mail <a href="mailto:info@localinterp.com">info@localinterp.com</a></span>
     </p>
     <p class="copyright">© 2026 글로벌씨엔에스 (Global CNS Co., Ltd.). LOCAL INTERP is a service of Global CNS. All rights reserved.</p>

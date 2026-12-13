@@ -134,14 +134,14 @@
     ko: {
       sending: '보내는 중입니다. 창을 닫지 말아 주세요.',
       invalid: '필수 항목을 확인해 주세요.',
-      failed: '전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 02-3445-0599로 알려 주세요.',
+      failed: '전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 info@localinterp.com으로 알려 주세요.',
       sendingBtn: '보내는 중',
       thanks: 'thanks.html'
     },
     en: {
       sending: 'Sending your request. Please keep this window open.',
       invalid: 'Please check the required fields.',
-      failed: 'We could not confirm the delivery. Please press once more. If it keeps failing, call 02-3445-0599.',
+      failed: 'We could not confirm the delivery. Please press once more. If it keeps failing, email info@localinterp.com.',
       sendingBtn: 'Sending',
       thanks: 'thanks.html'
     }

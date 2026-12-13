@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """LOCAL INTERP 통역사 현황 — 공개용 데이터.
 
-원본: downloads/LOCAL_INTERP_통역사_DB.csv (35명) + 시트 37행 남지원 님.
+원본: downloads/LOCAL_INTERP_통역사_DB.csv (2026-12-13 기준 38명, 9개국).
 공개 원칙: 연락처·이메일·카톡·생년월일·상세주소·희망 일급은 이 파일에 넣지 않는다.
 이름은 성+마스킹. 경력 요약은 공개 가능한 범위로 다시 쓴 문장이다.
 """
@@ -406,6 +406,28 @@ PEOPLE = [
         tags=["기술·국제회의", "원자력·에너지", "금융"], field="비즈니스 미팅",
         verified=False, status=STATUS_DONE,
     ),
+    dict(
+        id=37, name="최○준", name_en="Choi ○-jun",
+        country="인도네시아", country_en="Indonesia", city="자카르타", city_en="Jakarta",
+        scope="자카르타 · 브카시·찌까랑·까라왕", scope_en="Jakarta, Bekasi, Cikarang and Karawang",
+        identity="교민", identity_en="Korean community",
+        langs=["한국어", "인도네시아어"], years="5년 이상", years_en="5+ yrs",
+        summary="인도네시아어를 전공하고 현지에 10년 이상 살면서 제조업 관리자로 일했습니다. 비즈니스 미팅과 기술 협의, 공장 견학, 생산·품질·설비·노무 통역을 맡습니다. 자카르타와 브카시·찌까랑·까라왕 산업단지를 중심으로 활동하고 다른 지역도 일정에 맞춰 협의합니다.",
+        summary_en="Indonesian major with 10+ years in the country and experience as a manufacturing manager. Handles business meetings, technical discussions, plant visits and production, quality, equipment and labour interpreting, based around Jakarta, Bekasi, Cikarang and Karawang.",
+        tags=["공장 실사", "기술·기계", "노무"], field="공장·현장 실사",
+        verified=False, status=STATUS_DONE,
+    ),
+    dict(
+        id=38, name="김○윤 (흐엉)", name_en="Kim ○-yoon (Huong)",
+        country="한국", country_en="Korea", city="경기", city_en="Gyeonggi",
+        scope="군포 거주 · 수도권·전국 이동", scope_en="Gunpo; Seoul metro and nationwide",
+        identity="현지인", identity_en="Local",
+        langs=["한국어", "베트남어"], years="5년 이상", years_en="5+ yrs",
+        summary="한-베 통번역 석사 출신으로 비즈니스 미팅, 고위급 수행, 동시·순차 통역, 사법 통역을 맡습니다. 베트남 국가주석·부총리·국회의장 등 고위급 수행과 법원·검찰·경찰 인증 통역 경력이 있고, 방송·드라마 출연과 통번역사 운영 경험도 있습니다.",
+        summary_en="Korean–Vietnamese interpreter with a master's in interpretation and translation, covering business meetings, high-level escorting, simultaneous and consecutive work and legal interpreting, including court and prosecution certification and state-level visits.",
+        tags=["VIP 수행", "동시통역", "사법"], field="비즈니스 미팅",
+        verified=False, status=STATUS_DONE,
+    ),
 ]
 
 # 이름 마스킹 규칙 검수용: 원본 성명은 공개 파일에 남기지 않는다.
@@ -507,6 +529,18 @@ GUIDES = [
         merit_en="Twenty years in the Philippines with Tagalog, able to handle travel outside Manila and manage the local itinerary.",
         cities=["마닐라"],
     ),
+    dict(
+        key="id", name="인도네시아", name_en="Indonesia",
+        title="자카르타·브카시·찌까랑·까라왕 — 제조 현장과 기술 협의",
+        title_en="Jakarta, Bekasi, Cikarang and Karawang — manufacturing sites and technical talks",
+        intro="자카르타와 브카시·찌까랑·까라왕 산업단지를 중심으로 활동하는 한-인도네시아어 통역사입니다. 제조업 관리자 경력을 바탕으로 생산·품질·설비·노무 현장의 기술 협의와 공장 견학 통역에 강합니다.",
+        intro_en="Korean–Indonesian interpreters covering Jakarta and the Bekasi, Cikarang and Karawang industrial estates, strong in production, quality, equipment and labour talks and plant visits thanks to manufacturing management backgrounds.",
+        demand="공장 견학·현장 실사, 기술 협의, 생산·품질·설비 통역, 노무·현지 운영 미팅, 비즈니스 미팅",
+        demand_en="Plant visits and audits, technical discussions, production, quality and equipment interpreting, labour and local operations meetings, business meetings",
+        merit="인도네시아어를 전공하고 현지에 10년 이상 거주한 인력으로, 현장 용어와 현지 운영 관행을 함께 이해합니다. 자카르타 외 산업단지 일정도 이동해 대응할 수 있습니다.",
+        merit_en="Indonesian majors with 10+ years in the country, understanding both shop-floor terms and local operating practice, with travel to industrial estates outside Jakarta.",
+        cities=["자카르타"],
+    ),
 ]
 
 FAQS = [
@@ -555,12 +589,13 @@ TAG_EN = {
     "공장 실사": "Plant audits", "화상 통역": "Video calls", "정부기관": "Government agencies",
     "항공 서비스": "Airline service", "법원·경찰": "Courts & police", "건설·중장비": "Heavy equipment",
     "기술 교육": "Technical training", "자막 번역": "Subtitling", "기술·국제회의": "Technical & conferences",
-    "원자력·에너지": "Nuclear & energy", "금융": "Finance",
+    "원자력·에너지": "Nuclear & energy", "금융": "Finance", "노무": "Labour & HR",
 }
 
 LANG_EN = {
     "한국어": "Korean", "영어": "English", "베트남어": "Vietnamese", "중국어": "Chinese",
     "일본어": "Japanese", "스페인어": "Spanish", "프랑스어": "French", "이탈리아어": "Italian",
     "포르투갈어": "Portuguese", "태국어": "Thai", "힌디어": "Hindi", "필리핀어": "Filipino",
+    "인도네시아어": "Indonesian",
     "언어 확인 중": "To confirm",
 }

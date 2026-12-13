@@ -503,9 +503,9 @@ html = f'''<!DOCTYPE html>
 </footer>
 
 <script type="application/json" id="roster-guides">{json.dumps(guide_payload, ensure_ascii=False)}</script>
-<script src="assets/roster.js" defer></script>
-<script src="assets/i18n.js" defer></script>
-<script src="assets/main.js" defer></script>
+<script src="assets/roster.js?v=20261213r" defer></script>
+<script src="assets/i18n.js?v=20261213r" defer></script>
+<script src="assets/main.js?v=20261213r" defer></script>
 </body>
 </html>
 '''

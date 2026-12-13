@@ -127,7 +127,7 @@ for p in PEOPLE:
       </article>''')
 
 # ---------- country tabs ----------
-tabs = [f'<button class="country-tab" type="button" role="tab" aria-selected="true" data-country="">전체 <b>{total}</b></button>']
+tabs = [f'<button class="country-tab" type="button" role="tab" aria-selected="true" data-country=""><span data-en="All">전체</span> <b>{total}</b></button>']
 for c in country_order:
     tabs.append(
         f'<button class="country-tab" type="button" role="tab" aria-selected="false" data-country="{esc(c)}">'
@@ -135,12 +135,12 @@ for c in country_order:
     )
 
 # ---------- city + language options ----------
-city_options = ['<option value="">모든 도시</option>']
+city_options = ['<option value="" data-en="All cities">모든 도시</option>']
 for c in sorted(city_counts, key=lambda x: (-city_counts[x], x)):
     city_options.append(
         f'<option value="{esc(c)}" data-en="{esc(city_en.get(c, c))}">{esc(c)} ({city_counts[c]})</option>'
     )
-lang_options = ['<option value="">모든 언어</option>']
+lang_options = ['<option value="" data-en="All languages">모든 언어</option>']
 for l in lang_order:
     lang_options.append(
         f'<option value="{esc(l)}" data-en="{esc(lang_en(l))}">{esc(l)} ({lang_counts[l]})</option>'

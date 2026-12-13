@@ -36,7 +36,7 @@
   }
 
   function blobOf(card) {
-    return norm(card.getAttribute(isEn() ? 'data-search-en' : 'data-search'));
+    return norm(card.getAttribute('data-search')) + ' ' + norm(card.getAttribute('data-search-en'));
   }
 
   function matches(card) {
@@ -66,7 +66,7 @@
     var g = state.country ? guides[state.country] : null;
     if (!g) { guideLive.hidden = true; return; }
     var lang = isEn() ? 'en' : 'ko';
-    guideTitle.textContent = (isEn() ? g.en.name : g.ko.name) + ' — ' + (isEn() ? g.en.title : g.ko.title);
+    guideTitle.textContent = (isEn() ? g.en.name : g.ko.name) + ' · ' + (isEn() ? g.en.title : g.ko.title);
     guideIntro.textContent = g[lang].intro;
     if (guideLink) { guideLink.setAttribute('href', '#guide-' + g.ko.key); }
     guideLive.hidden = false;

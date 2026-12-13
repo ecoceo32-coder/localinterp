@@ -199,7 +199,10 @@
     });
     var mail = form.querySelector('input[type="email"]');
     if (mail && String(mail.value || '').trim()) {
-      body.append('_replyto', String(mail.value).trim());
+      var addr = String(mail.value).trim();
+      /* FormSubmit은 email 필드가 있으면 그 값을 Reply-To로 쓰고, _replyto도 함께 보낸다 */
+      body.append('email', addr);
+      body.append('_replyto', addr);
     }
     var langNow = lang();
     body.append('언어', langNow === 'en' ? 'English' : '한국어');

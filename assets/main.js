@@ -134,15 +134,21 @@
     ko: {
       sending: '보내는 중입니다. 창을 닫지 말아 주세요.',
       invalid: '필수 항목을 확인해 주세요.',
-      failed: '전송이 확인되지 않았습니다. 다시 한 번 눌러 주세요. 계속 안 되면 info@localinterp.com으로 알려 주세요.',
+      failed: '접수 여부를 확인하지 못했습니다. 이미 접수되었을 수 있으니 다시 누르지 마시고, 확인이 필요하시면 info@localinterp.com으로 알려 주세요.',
+      sent: '접수되었습니다. 확인 화면으로 이동합니다.',
       sendingBtn: '보내는 중',
+      sentBtn: '접수 완료',
+      failedBtn: '전송 확인 필요',
       thanks: 'thanks.html'
     },
     en: {
       sending: 'Sending your request. Please keep this window open.',
       invalid: 'Please check the required fields.',
-      failed: 'We could not confirm the delivery. Please press once more. If it keeps failing, email info@localinterp.com.',
+      failed: 'We could not confirm the delivery. It may already have been received, so please do not press again — email info@localinterp.com if you need confirmation.',
+      sent: 'Received. Moving to the confirmation page.',
       sendingBtn: 'Sending',
+      sentBtn: 'Received',
+      failedBtn: 'Check required',
       thanks: 'thanks.html'
     }
   };
@@ -187,26 +193,31 @@
   }
 
   function collect(form) {
-    var body = new FormData();
+    var body = {};
+    function put(name, value) {
+      if (!name) { return; }
+      body[name] = Object.prototype.hasOwnProperty.call(body, name)
+        ? body[name] + ', ' + value
+        : value;
+    }
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name) { return; }
       if (el.type === 'checkbox') {
-        if (el.checked) { body.append(el.name, '동의'); }
+        if (el.checked) { put(el.name, '동의'); }
         return;
       }
       if (el.type === 'submit' || el.type === 'button') { return; }
-      body.append(el.name, (el.value || '').trim());
+      put(el.name, (el.value || '').trim());
     });
     var mail = form.querySelector('input[type="email"]');
     if (mail && String(mail.value || '').trim()) {
       var addr = String(mail.value).trim();
       /* FormSubmit은 email 필드가 있으면 그 값을 Reply-To로 쓰고, _replyto도 함께 보낸다 */
-      body.append('email', addr);
-      body.append('_replyto', addr);
+      put('email', addr);
+      put('_replyto', addr);
     }
-    var langNow = lang();
-    body.append('언어', langNow === 'en' ? 'English' : '한국어');
-    body.append('보낸 페이지', window.location.href);
+    put('언어', lang() === 'en' ? 'English' : '한국어');
+    put('보낸 페이지', window.location.href);
     return body;
   }
 
@@ -255,6 +266,7 @@
       busy = true;
       setStatus(copy.sending, false);
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = copy.sendingBtn; }
+      form.setAttribute('aria-busy', 'true');
 
       var controller = (typeof AbortController === 'function') ? new AbortController() : null;
       var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
@@ -264,24 +276,28 @@
         mode: 'cors',
         credentials: 'omit',
         headers: {
+          'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: collect(form),
+        body: JSON.stringify(collect(form)),
         signal: controller ? controller.signal : undefined
       }).then(function (res) {
         if (timer) { window.clearTimeout(timer); }
-        return res.text().then(function (text) {
-          var data = null;
-          try { data = JSON.parse(text); } catch (err) { data = null; }
-          if (res.ok && (!data || data.ok === true || String(data.success) === 'true')) { return true; }
-          throw new Error('submit_failed');
-        });
+        /* 성공 판정은 응답 상태만 본다. 본문이 JSON이 아니어도 접수는 된 것으로 처리해
+           실제로는 접수된 건을 실패로 보여 주던 오탐을 없앤다. */
+        if (!res || !res.ok) { throw new Error('submit_failed'); }
+        return true;
       }).then(function () {
-        window.location.href = copy.thanks + '?type=' + opts.type;
+        /* 접수 후에는 버튼을 다시 살리지 않는다 — 중복 제출 방지 */
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = COPY[lang()].sentBtn; }
+        form.setAttribute('aria-busy', 'false');
+        setStatus(COPY[lang()].sent, false);
+        window.location.href = COPY[lang()].thanks + '?type=' + opts.type;
       }).catch(function () {
         if (timer) { window.clearTimeout(timer); }
-        busy = false;
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = label; }
+        /* 실패로 보여도 서버에는 접수되었울 수 있다. 다시 살리면 중복 접수가 생기므로 잠근 채로 둔다. */
+        form.setAttribute('aria-busy', 'false');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = COPY[lang()].failedBtn; }
         setStatus(COPY[lang()].failed, true);
       });
     });

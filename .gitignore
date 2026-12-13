@@ -1,0 +1,6 @@
+# 내부 파일 — GitHub Pages로 공개 서빙하지 않는다 (로컬 보관: work/localinterp-internal/)
+shots/
+_tools/
+_evidence/
+__pycache__/
+*.pyc

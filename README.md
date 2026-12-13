@@ -42,14 +42,15 @@
 - JSON-LD: `Organization`, `WebSite`, `Service`, `FAQPage`(홈 10문항), `BreadcrumbList`
 - OG 이미지: `assets/og-image.png`, 파비콘: `assets/favicon.svg`
 
-## 로컬 검사
+## 로컬 검사 (내부 도구)
+
+빌드·검사 도구(`build_roster.py`, `roster_data.py`, `check_static.py`, `make_assets.py`, `shoot.py`, `preview.html`)와 작업용 스크린샷은 공개 저장소에 두지 않습니다(GitHub Pages가 저장소 루트를 그대로 서빙하므로 내부 파일이 그대로 노출됩니다). 내부 보관 폴더에서 실행하고, 대상 저장소는 `LOCALINTERP_ROOT`로 지정합니다.
 
 ```bash
-python3 _tools/check_static.py   # 키 사전·JSON-LD·링크·이모지·필수 파일 검사
-python3 _tools/make_assets.py    # OG 이미지·파비콘 재생성
+LOCALINTERP_ROOT=<저장소 경로> python3 check_static.py   # 키 사전·JSON-LD·링크·이모지·필수 파일 검사
+LOCALINTERP_ROOT=<저장소 경로> python3 build_roster.py   # roster.html 재생성
+LOCALINTERP_ROOT=<저장소 경로> python3 make_assets.py    # OG 이미지·파비콘 재생성
 ```
-
-`_tools/preview.html`은 반응형 확인용 하네스입니다(`noindex`). `?w=390&h=844&y=0`처럼 폭·높이·스크롤 위치를 지정해 해당 폭의 뷰포트를 iframe으로 렌더링합니다.
 
 ## 배포 이력
 

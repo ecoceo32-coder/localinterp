@@ -187,7 +187,7 @@
   }
 
   function collect(form) {
-    var body = new URLSearchParams();
+    var body = new FormData();
     Array.prototype.forEach.call(form.elements, function (el) {
       if (!el.name) { return; }
       if (el.type === 'checkbox') {
@@ -261,10 +261,9 @@
         mode: 'cors',
         credentials: 'omit',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
           'Accept': 'application/json'
         },
-        body: collect(form).toString(),
+        body: collect(form),
         signal: controller ? controller.signal : undefined
       }).then(function (res) {
         if (timer) { window.clearTimeout(timer); }

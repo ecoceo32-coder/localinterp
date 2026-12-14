@@ -17,18 +17,18 @@
 | `privacy.html` | 개인정보처리방침 |
 | `terms.html` | 이용약관 |
 
-## 폼 (FormSubmit)
+## 폼 (Google Apps Script 통합 접수)
 
-| 폼 | 엔드포인트 | 알림 |
-|---|---|---|
-| 로컬인터프 기업 통역 의뢰 | `https://formsubmit.co/ajax/ecoceo32@gmail.com` | ecoceo32@gmail.com (제목 `[LOCAL INTERP] 통역사 견적·매칭 의뢰`) |
-| 로컬인터프 통역사 무료 등록 | `https://formsubmit.co/ajax/ecoceo32@gmail.com` | ecoceo32@gmail.com (제목 `[LOCAL INTERP] 통역사 무료 등록`) |
+| 폼 | 사이트 키 | 관리자 알림 | 신청자 확인 메일 |
+|---|---|---|---|
+| 로컬인터프 기업 통역 의뢰 | `localinterp` | info@localinterp.com (cc ecoceo32@gmail.com) | 의뢰자용 — 견적·통역사 매칭 안내 |
+| 로컬인터프 통역사 무료 등록 | `localinterp-register` | info@localinterp.com (cc ecoceo32@gmail.com) | 통역사 등록 안내 (명의 `LOCAL INTERP (로컬인터프) · 글로벌씨엔에스`) |
 
-- 백엔드는 FormSubmit(https://formsubmit.co)이다. 계정 가입이 필요 없고 접수 건수 제한이 없어 기존 Formspree 무료 한도(월 50건)를 대체한다(2026-12-13 교체).
-- 두 폼은 같은 주소로 보내고 hidden `_subject` 값으로 구분한다(`_template=table`, 허니팟 `_honey`, `_replyto`는 신청자 이메일).
-- 주소는 `assets/main.js`의 `FORM_ACTION`(자바스크립트 꺼짐 대비 기본 전송) / `FORM_AJAX`(화면 전환 없는 전송)에 있다.
-- 제출은 `fetch` POST + `Accept: application/json`으로 보내고, 성공(`{"success":"true"}`)하면 `thanks.html?type=...`로 이동한다. 실패하면 폼 아래에 오류 문구를 보여 주고 다시 누를 수 있게 둔다.
-- 주의: FormSubmit은 수신 주소의 1회 활성화 확인이 필요하고, 스팸 필터가 시험 문구를 스팸으로 보낼 수 있다. 2026-12-08에는 FormSubmit 장애(Cloudflare 521)로 다른 사이트 폼이 잠시 멈춘 이력이 있다.
+- 두 폼 모두 `assets/intake.js`가 공용 웹앱 `홈페이지 통합 접수 웹앱`(서버 코드 사본 `work/form-intake/Code.gs`)으로 JSON POST 한다. 2026-12-14에 FormSubmit에서 전환했다.
+- 사이트 키에 따라 명의·알림 주소·확인 메일 문구가 갈린다. 옛 페이지(캐시)가 `localinterp` + form `통역사 등록`으로 보내도 서버가 `localinterp-register`로 돌려 받는다.
+- 통역사 등록 확인 메일 문구: 등록 신청이 접수되었다는 안내, 내부 인력 DB 검토 후 맞는 현지 통역·전시 프로젝트가 있을 때 info@localinterp.com으로 개별 연락, 등록만으로 배정·보수가 확정·보장되지 않는다는 안내, 문의는 이메일로만 받는다는 안내. 전화번호·이모지는 넣지 않는다.
+- 접수 내용은 구글 시트 `홈페이지_통합_접수_DB`에 1줄씩 쌓이고, 같은 내용의 10분 내 재전송은 중복으로 걸러진다. 허니팟에 값이 차면 조용히 버린다.
+- 제출에 성공하면 `thanks.html?type=request|register`로 이동한다.
 
 ## 다국어 (KO / EN)
 

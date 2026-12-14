@@ -272,7 +272,9 @@
       var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
 
       var formName = opts.type === 'register' ? '통역사 등록' : '통역 요청';
-      Intake.send('localinterp', formName, Intake.collect(form, { '언어': lang() === 'en' ? 'English' : '한국어' })).then(function (ok) {
+      /* 통역사 등록은 서버에서 등록 안내용 확인 메일을 보내도록 사이트 키를 따로 쓴다 */
+      var siteKey = opts.type === 'register' ? 'localinterp-register' : 'localinterp';
+      Intake.send(siteKey, formName, Intake.collect(form, { '언어': lang() === 'en' ? 'English' : '한국어' })).then(function (ok) {
         if (timer) { window.clearTimeout(timer); }
         if (!ok) { throw new Error('submit_failed'); }
         return true;

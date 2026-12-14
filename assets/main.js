@@ -2,11 +2,11 @@
 (function () {
   'use strict';
 
-  /* 폼 백엔드: FormSubmit(https://formsubmit.co) — 무료, 접수 건수 제한 없음.
-     두 폼 모두 같은 주소로 보내고 hidden _subject 값으로 등록/의뢰를 구분한다.
+  /* 폼 백엔드: 모든 홈페이지 공용 Google Apps Script 웹앱(assets/intake.js) — 무료, 접수 건수 제한 없음.
+     두 폼 모두 같은 웹앱으로 보내고 site/form 값으로 통역 요청·통역사 등록을 구분한다.
      FORM_ACTION은 자바스크립트가 꺼진 브라우저의 기본 전송용, FORM_AJAX는 화면 전환 없는 전송용. */
-  var FORM_ACTION = 'https://formsubmit.co/ecoceo32@gmail.com';
-  var FORM_AJAX = 'https://formsubmit.co/ajax/ecoceo32@gmail.com';
+  var FORM_ACTION = 'https://script.google.com/macros/s/AKfycbzUdCHz-QzJ_j--yq1klr6GLsvODcN6lSFvLZ2AtEyr4Tjj36pgZISmFRJFI0fgggoC/exec';
+  var FORM_AJAX = FORM_ACTION;
 
   /* ---------- mobile menu ---------- */
   var header = document.getElementById('site-header');
@@ -271,21 +271,10 @@
       var controller = (typeof AbortController === 'function') ? new AbortController() : null;
       var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
 
-      fetch(endpoint, {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(collect(form)),
-        signal: controller ? controller.signal : undefined
-      }).then(function (res) {
+      var formName = opts.type === 'register' ? '통역사 등록' : '통역 요청';
+      Intake.send('localinterp', formName, collect(form)).then(function (ok) {
         if (timer) { window.clearTimeout(timer); }
-        /* 성공 판정은 응답 상태만 본다. 본문이 JSON이 아니어도 접수는 된 것으로 처리해
-           실제로는 접수된 건을 실패로 보여 주던 오탐을 없앤다. */
-        if (!res || !res.ok) { throw new Error('submit_failed'); }
+        if (!ok) { throw new Error('submit_failed'); }
         return true;
       }).then(function () {
         /* 접수 후에는 버튼을 다시 살리지 않는다 — 중복 제출 방지 */

@@ -272,7 +272,7 @@
       var timer = controller ? window.setTimeout(function () { controller.abort(); }, 25000) : null;
 
       var formName = opts.type === 'register' ? '통역사 등록' : '통역 요청';
-      Intake.send('localinterp', formName, collect(form)).then(function (ok) {
+      Intake.send('localinterp', formName, Intake.collect(form, { '언어': lang() === 'en' ? 'English' : '한국어' })).then(function (ok) {
         if (timer) { window.clearTimeout(timer); }
         if (!ok) { throw new Error('submit_failed'); }
         return true;

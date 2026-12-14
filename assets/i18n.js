@@ -370,7 +370,7 @@
     'roster.stat.countries': 'countries',
     'roster.stat.cities': 'cities & regions',
     'roster.stat.langs': 'languages',
-    'roster.updated': 'Updated 13 December 2026',
+    'roster.updated': 'Updated 14 December 2026',
     'roster.tabs.aria': 'Filter by country',
     'roster.search.label': 'Search experience and field',
     'roster.city.label': 'City',

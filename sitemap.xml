@@ -13,6 +13,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://localinterp.com/roster.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://localinterp.com/blog/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>

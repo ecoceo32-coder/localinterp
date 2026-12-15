@@ -24,6 +24,7 @@
     guides = JSON.parse((document.getElementById('roster-guides') || {}).textContent || '{}');
   } catch (e) { guides = {}; }
 
+  var cityGroups = citySelect ? Array.prototype.slice.call(citySelect.querySelectorAll('optgroup')) : [];
   var state = { country: '', city: '', lang: '', query: '', verified: false };
   var total = cards.length;
 
@@ -74,15 +75,26 @@
 
   function syncUrl() {
     try {
+      /* 화면 언어(?lang=en|ko)는 i18n.js가 읽는 값이라 지우지 않고 그대로 남긴다. */
+      var current = new URLSearchParams(window.location.search).get('lang');
+      var uiLang = (current === 'en' || current === 'ko') ? current : null;
       var params = new URLSearchParams();
       if (state.country) { params.set('country', state.country); }
       if (state.city) { params.set('city', state.city); }
       if (state.lang) { params.set('lang', state.lang); }
+      else if (uiLang) { params.set('lang', uiLang); }
       if (state.query) { params.set('q', state.query); }
       if (state.verified) { params.set('verified', '1'); }
       var qs = params.toString();
       history.replaceState(null, '', qs ? '?' + qs : window.location.pathname);
     } catch (e) { /* file:// 등에서 무시 */ }
+  }
+
+  function syncCityGroups() {
+    if (!citySelect) { return; }
+    cityGroups.forEach(function (group) {
+      group.hidden = !!(state.country && group.getAttribute('data-country') !== state.country);
+    });
   }
 
   function apply() {
@@ -96,6 +108,7 @@
       tab.setAttribute('aria-selected', tab.getAttribute('data-country') === state.country ? 'true' : 'false');
     });
     if (countEl) { countEl.textContent = countText(shown); }
+    syncCityGroups();
     if (emptyEl) { emptyEl.hidden = shown !== 0; }
     renderGuide();
     syncUrl();
@@ -223,5 +236,6 @@
     }
   })();
 
+  syncCityGroups();
   applyLang();
 })();

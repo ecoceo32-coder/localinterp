@@ -88,7 +88,7 @@ li { list-style: none; }
   border-bottom: 1px solid var(--line);
   color: var(--ink);
 }
-.header-inner { display: flex; align-items: center; gap: 20px; height: 76px; }
+.header-inner { display: flex; align-items: center; gap: 16px; height: 76px; }
 
 /* brand lockup: 글로벌번역 로고 + LOCAL INTERP */
 .brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
@@ -109,7 +109,7 @@ li { list-style: none; }
 .footer-brand .brand-text { color: #fff; }
 .footer-brand .brand-text small { color: rgba(255, 255, 255, .5); }
 
-.nav { display: flex; align-items: center; gap: 22px; margin-left: auto; font-size: .9rem; font-weight: 600; }
+.nav { display: flex; align-items: center; gap: 16px; margin-left: auto; font-size: .86rem; font-weight: 600; }
 .nav a { position: relative; color: var(--ink-3); padding: 6px 0; transition: color .16s; white-space: nowrap; }
 .nav a::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
@@ -122,14 +122,14 @@ li { list-style: none; }
 .lang-toggle { display: inline-flex; flex: 0 0 auto; padding: 3px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); }
 .lang-toggle button {
   border: 0; background: transparent; color: var(--muted);
-  font-size: .72rem; font-weight: 750; letter-spacing: .05em;
-  min-width: 36px; padding: 5px 7px; border-radius: 999px; cursor: pointer; transition: background .18s, color .18s;
+  font-size: .7rem; font-weight: 750; letter-spacing: .04em;
+  min-width: 34px; padding: 5px 6px; border-radius: 999px; cursor: pointer; transition: background .18s, color .18s;
 }
 .lang-toggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .header-cta {
   display: inline-flex; align-items: center; gap: 7px;
-  background: var(--cobalt); color: #fff; font-size: .89rem; font-weight: 700;
-  padding: 11px 18px; border-radius: 999px; white-space: nowrap;
+  background: var(--cobalt); color: #fff; font-size: .87rem; font-weight: 700;
+  padding: 10px 16px; border-radius: 999px; white-space: nowrap;
   box-shadow: 0 10px 22px -14px rgba(31, 91, 216, .9);
   transition: background .18s, transform .18s, box-shadow .18s;
 }
@@ -733,7 +733,7 @@ li { list-style: none; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1120px) {
-  .nav { gap: 12px; font-size: .84rem; }
+  .nav { gap: 11px; font-size: .82rem; }
   .header-inner { gap: 14px; }
   .brand-partner { height: 21px; }
   .brand-text { font-size: .9rem; }

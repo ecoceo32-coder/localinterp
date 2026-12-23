@@ -98,11 +98,11 @@
       var on = dictLookup(lang, o[1]);
       if (on) { return on + ' (' + o[2] + ')'; }
     }
-    /* "서울 45" (guide city chip) */
+    /* "서울 45" (guide city chip) — the count lives in <small>, which setNodeText re-attaches */
     var c = /^(.+?) (\d+)$/.exec(text);
     if (c) {
       var cc = dictLookup(lang, c[1]);
-      if (cc) { return cc + ' ' + c[2]; }
+      if (cc) { return cc; }
     }
     /* "한국 통역사 94명 보기" (guide jump button) */
     var j = /^(.+?) 통역사 (\d+)명 보기$/.exec(text);

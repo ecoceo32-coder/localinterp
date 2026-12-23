@@ -1,4 +1,4 @@
-/* LOCAL INTERP (로컬인터프) — 통역사 현황 필터·검색·국가 가이드 */
+/* LOCAL INTERP (로컬인터프) — 통역사 현황 필터·검색·국가 가이드 (KO/EN/JA/ZH) */
 (function () {
   'use strict';
 
@@ -18,18 +18,99 @@
   var guideTitle = document.getElementById('guide-live-title');
   var guideIntro = document.getElementById('guide-live-intro');
   var guideLink = document.getElementById('guide-live-link');
+  var sumNote = document.querySelector('.roster-sumnote');
 
   var guides = {};
   try {
     guides = JSON.parse((document.getElementById('roster-guides') || {}).textContent || '{}');
   } catch (e) { guides = {}; }
 
+  var RD = window.LI_ROSTER_I18N || {};
+
+  /* 언어 버튼을 누르기 전(초기 로드)에는 i18n.js가 아직 실행되지 않았을 수 있어 URL의 화면 언어를 미리 읽어 둔다. */
+  var initialUiLang = (function () {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      var l = p.get('lang');
+      if (l === 'en' || l === 'ja' || l === 'zh') { return l; }
+      var u = p.get('uilang');
+      if (u === 'en' || u === 'ja' || u === 'zh') { return u; }
+    } catch (e) { /* ignore */ }
+    return '';
+  })();
+
   var cityGroups = citySelect ? Array.prototype.slice.call(citySelect.querySelectorAll('optgroup')) : [];
   var state = { country: '', city: '', lang: '', query: '', verified: false };
   var total = cards.length;
 
-  function isEn() {
-    return !!(window.LI_I18N && window.LI_I18N.get() === 'en');
+  function uiLang() {
+    var l = window.LI_I18N ? window.LI_I18N.get() : 'ko';
+    return (l === 'en' || l === 'ja' || l === 'zh') ? l : 'ko';
+  }
+
+  function isEn() { return uiLang() === 'en'; }
+
+  function isCjk() {
+    var l = uiLang();
+    return l === 'ja' || l === 'zh';
+  }
+
+  /* ---------- JA/ZH label dictionary ---------- */
+  var SECTIONS = ['misc', 'countries', 'cities', 'langs', 'tags', 'faq', 'guidesBadge'];
+
+  function dictLookup(lang, key) {
+    var d = RD[lang];
+    if (!d) { return null; }
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var sec = d[SECTIONS[i]];
+      if (sec && Object.prototype.hasOwnProperty.call(sec, key)) { return sec[key]; }
+    }
+    return null;
+  }
+
+  function badgeText(lang, ko) {
+    var m = /^경력 (\d+)년$/.exec(ko);
+    if (m) { return lang === 'ja' ? '経歴' + m[1] + '年' : '经历' + m[1] + '年'; }
+    m = /^경력 (\d+)년 이상$/.exec(ko);
+    if (m) { return lang === 'ja' ? '経歴' + m[1] + '年以上' : '经历' + m[1] + '年以上'; }
+    m = /^경력 (\d+~\d+)년$/.exec(ko);
+    if (m) { return lang === 'ja' ? '経歴' + m[1] + '年' : '经历' + m[1] + '年'; }
+    return null;
+  }
+
+  /* Korean label → text in the selected language (null when not translated) */
+  function translate(lang, ko) {
+    var text = String(ko || '').replace(/\s+/g, ' ').trim();
+    if (!text) { return null; }
+    var hit = dictLookup(lang, text);
+    if (hit) { return hit; }
+    var b = badgeText(lang, text);
+    if (b) { return b; }
+    /* "서울 · 96명" (optgroup) */
+    var g = /^(.+) · (\d+)명$/.exec(text);
+    if (g) {
+      var cn = dictLookup(lang, g[1]);
+      if (cn) { return cn + ' · ' + g[2] + (lang === 'ja' ? '名' : '人'); }
+    }
+    /* "서울 (47)" (filter option) */
+    var o = /^(.+) \((\d+)\)$/.exec(text);
+    if (o) {
+      var on = dictLookup(lang, o[1]);
+      if (on) { return on + ' (' + o[2] + ')'; }
+    }
+    /* "서울 45" (guide city chip) */
+    var c = /^(.+?) (\d+)$/.exec(text);
+    if (c) {
+      var cc = dictLookup(lang, c[1]);
+      if (cc) { return cc + ' ' + c[2]; }
+    }
+    /* "한국 통역사 94명 보기" (guide jump button) */
+    var j = /^(.+?) 통역사 (\d+)명 보기$/.exec(text);
+    if (j) {
+      var jn = dictLookup(lang, j[1]) || j[1];
+      return lang === 'ja' ? '「' + jn + '」の通訳者 ' + j[2] + '名を見る' : '查看' + jn + '译员 ' + j[2] + '名';
+    }
+    return null;
   }
 
   function norm(value) {
@@ -56,33 +137,61 @@
   }
 
   function countText(shown) {
-    if (isEn()) {
+    var l = uiLang();
+    if (l === 'en') {
       return shown === total ? total + ' interpreters' : 'Showing ' + shown + ' of ' + total;
     }
+    if (l === 'ja') {
+      return shown === total ? '全' + total + '名' : shown + '名を表示（全' + total + '名）';
+    }
+    if (l === 'zh') {
+      return shown === total ? '共 ' + total + ' 名' : '显示 ' + shown + ' / 共 ' + total + ' 名';
+    }
     return shown === total ? '전체 ' + total + '명' : shown + '명 표시 (전체 ' + total + '명)';
+  }
+
+  function guideExtra(lang, country) {
+    var g = country ? guides[country] : null;
+    if (!g || !g.ko) { return null; }
+    var d = RD[lang];
+    if (d && d.guides && d.guides[g.ko.key]) { return d.guides[g.ko.key]; }
+    return null;
   }
 
   function renderGuide() {
     if (!guideLive) { return; }
     var g = state.country ? guides[state.country] : null;
     if (!g) { guideLive.hidden = true; return; }
-    var lang = isEn() ? 'en' : 'ko';
-    guideTitle.textContent = (isEn() ? g.en.name : g.ko.name) + ' · ' + (isEn() ? g.en.title : g.ko.title);
-    guideIntro.textContent = g[lang].intro;
+    var lang = uiLang();
+    var base = lang === 'en' ? g.en : g.ko;
+    var extra = (lang === 'ja' || lang === 'zh') ? guideExtra(lang, state.country) : null;
+    if (extra) {
+      guideTitle.textContent = extra.name + ' · ' + extra.title;
+      guideIntro.textContent = extra.intro;
+    } else {
+      guideTitle.textContent = base.name + ' · ' + base.title;
+      guideIntro.textContent = base.intro;
+    }
     if (guideLink) { guideLink.setAttribute('href', '#guide-' + g.ko.key); }
     guideLive.hidden = false;
   }
 
   function syncUrl() {
     try {
-      /* 화면 언어(?lang=en|ko)는 i18n.js가 읽는 값이라 지우지 않고 그대로 남긴다. */
-      var current = new URLSearchParams(window.location.search).get('lang');
-      var uiLang = (current === 'en' || current === 'ko') ? current : null;
+      /* 화면 언어는 ?lang(ko|en|ja|zh), 언어 필터는 ?lang=<언어명>으로 유지한다.
+         두 값이 겹치면 필터를 ?lang에 두고 화면 언어는 ?uilang에 남긴다. */
       var params = new URLSearchParams();
       if (state.country) { params.set('country', state.country); }
       if (state.city) { params.set('city', state.city); }
-      if (state.lang) { params.set('lang', state.lang); }
-      else if (uiLang) { params.set('lang', uiLang); }
+      var ui = uiLang();
+      if (state.lang) {
+        params.set('lang', state.lang);
+        if (ui !== 'ko') { params.set('uilang', ui); }
+        else if (initialUiLang) { params.set('uilang', initialUiLang); }
+      } else {
+        if (ui !== 'ko') { params.set('lang', ui); }
+        else if (initialUiLang) { params.set('lang', initialUiLang); }
+      }
       if (state.query) { params.set('q', state.query); }
       if (state.verified) { params.set('verified', '1'); }
       var qs = params.toString();
@@ -184,25 +293,88 @@
     });
   });
 
-  /* ---------- 한/영 전환 ---------- */
+  /* ---------- KO / EN / JA / ZH 전환 ---------- */
   var enNodes = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
   enNodes.forEach(function (el) {
-    if (el.dataset.ko === undefined) { el.dataset.ko = el.textContent; }
+    if (el.dataset.ko === undefined) {
+      el.dataset.ko = el.textContent;
+      el.dataset.koHtml = el.innerHTML;
+    }
   });
+
+  var groupNodes = cityGroups.slice();
+  groupNodes.forEach(function (group) {
+    if (!group.dataset.koLabel) { group.dataset.koLabel = group.getAttribute('label') || ''; }
+  });
+
+  var guideCards = Array.prototype.slice.call(document.querySelectorAll('.guide-card'));
 
   var placeholders = {
     ko: '예: 반도체, 공장 실사, 도쿄, 스페인어',
-    en: 'e.g. semiconductor, plant audit, Tokyo, Spanish'
+    en: 'e.g. semiconductor, plant audit, Tokyo, Spanish',
+    ja: '例：半導体、工場視察、東京、スペイン語',
+    zh: '例：半导体、工厂验厂、东京、西班牙语'
   };
 
-  function applyLang() {
-    var en = isEn();
-    enNodes.forEach(function (el) {
-      el.textContent = (en && el.getAttribute('data-en')) ? el.getAttribute('data-en') : el.dataset.ko;
-    });
-    if (searchInput) {
-      searchInput.setAttribute('placeholder', en ? placeholders.en : placeholders.ko);
+  function setNodeText(el, text) {
+    var small = el.querySelector ? el.querySelector('small') : null;
+    if (small) {
+      el.innerHTML = '';
+      el.appendChild(document.createTextNode(text + ' '));
+      var clone = small.cloneNode(true);
+      el.appendChild(clone);
+      return;
     }
+    el.textContent = text;
+  }
+
+  function applyGuideCards(lang) {
+    guideCards.forEach(function (card) {
+      var key = (card.id || '').replace(/^guide-/, '');
+      var extra = (lang === 'ja' || lang === 'zh') ? ((RD[lang] && RD[lang].guides) || {})[key] : null;
+      if (!extra) { return; }
+      var h3 = card.querySelector('h3');
+      var title = card.querySelector('.g-title');
+      var intro = card.querySelector('.g-intro');
+      var dds = card.querySelectorAll('.guide-dl dd');
+      if (h3) { h3.textContent = extra.name; }
+      if (title) { title.textContent = extra.title; }
+      if (intro) { intro.textContent = extra.intro; }
+      if (dds.length > 1) {
+        dds[0].textContent = extra.demand;
+        dds[1].textContent = extra.merit;
+      }
+    });
+  }
+
+  function applyLang() {
+    var lang = uiLang();
+    enNodes.forEach(function (el) {
+      var ko = el.dataset.ko || '';
+      var value;
+      if (lang === 'ko') {
+        el.innerHTML = el.dataset.koHtml !== undefined && el.dataset.koHtml !== '' ? el.dataset.koHtml : el.dataset.ko;
+        return;
+      }
+      if (lang === 'en') {
+        value = el.getAttribute('data-en');
+      } else {
+        value = translate(lang, ko);
+        if (!value) { value = el.getAttribute('data-en'); }
+      }
+      if (value) { setNodeText(el, value); }
+    });
+    groupNodes.forEach(function (group) {
+      var label = group.dataset.koLabel || '';
+      if (lang === 'ko') { group.setAttribute('label', label); return; }
+      var t = translate(lang, label);
+      group.setAttribute('label', t || label);
+    });
+    applyGuideCards(lang);
+    if (searchInput) {
+      searchInput.setAttribute('placeholder', placeholders[lang] || placeholders.ko);
+    }
+    if (sumNote) { sumNote.hidden = !(lang === 'ja' || lang === 'zh'); }
     apply();
   }
 

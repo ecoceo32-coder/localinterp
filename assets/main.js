@@ -13,12 +13,25 @@
   var toggle = document.getElementById('menu-toggle');
   var nav = document.getElementById('primary-nav');
 
+  var MENU_LABEL = {
+    ko: ['메뉴 열기', '메뉴 닫기'],
+    en: ['Open menu', 'Close menu'],
+    ja: ['メニューを開く', 'メニューを閉じる'],
+    zh: ['打开菜单', '关闭菜单']
+  };
+
+  function menuLabel(open) {
+    var l = (window.LI_I18N && window.LI_I18N.get()) || 'ko';
+    var pair = MENU_LABEL[l] || MENU_LABEL.ko;
+    return open ? pair[1] : pair[0];
+  }
+
   function closeMenu() {
     if (!header) { return; }
     header.classList.remove('is-open');
     if (toggle) {
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', window.LI_I18N && window.LI_I18N.get() === 'en' ? 'Open menu' : '메뉴 열기');
+      toggle.setAttribute('aria-label', menuLabel(false));
     }
   }
 
@@ -26,7 +39,7 @@
     toggle.addEventListener('click', function () {
       var open = header.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? (window.LI_I18N && window.LI_I18N.get() === 'en' ? 'Close menu' : '메뉴 닫기') : (window.LI_I18N && window.LI_I18N.get() === 'en' ? 'Open menu' : '메뉴 열기'));
+      toggle.setAttribute('aria-label', menuLabel(open));
     });
     nav.addEventListener('click', function (e) {
       if (e.target && e.target.tagName === 'A') { closeMenu(); }
@@ -35,7 +48,7 @@
       if (e.key === 'Escape') { closeMenu(); }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 940) { closeMenu(); }
+      if (window.innerWidth > 1060) { closeMenu(); }
     });
   }
 
@@ -139,6 +152,7 @@
       sendingBtn: '보내는 중',
       sentBtn: '접수 완료',
       failedBtn: '전송 확인 필요',
+      langName: '한국어',
       thanks: 'thanks.html'
     },
     en: {
@@ -149,12 +163,40 @@
       sendingBtn: 'Sending',
       sentBtn: 'Received',
       failedBtn: 'Check required',
+      langName: 'English',
+      thanks: 'thanks.html'
+    },
+    ja: {
+      sending: '送信しています。この画面を閉じずにお待ちください。',
+      invalid: '必須項目をご確認ください。',
+      failed: '受付を確認できませんでした。すでに受け付けられている可能性があるため、再度押さず、確認が必要な場合は info@localinterp.com までお知らせください。',
+      sent: '受け付けました。確認画面へ移動します。',
+      sendingBtn: '送信中',
+      sentBtn: '受付完了',
+      failedBtn: '送信確認が必要',
+      langName: '日本語',
+      thanks: 'thanks.html'
+    },
+    zh: {
+      sending: '正在提交，请勿关闭此窗口。',
+      invalid: '请核对必填项。',
+      failed: '未能确认是否受理。可能已经提交，请勿再次点击；如需确认，请发送邮件至 info@localinterp.com。',
+      sent: '已受理。正在前往确认页面。',
+      sendingBtn: '提交中',
+      sentBtn: '已受理',
+      failedBtn: '需确认提交',
+      langName: '中文',
       thanks: 'thanks.html'
     }
   };
 
   function lang() {
-    return window.LI_I18N && window.LI_I18N.get() === 'en' ? 'en' : 'ko';
+    var l = window.LI_I18N && window.LI_I18N.get();
+    return COPY[l] ? l : 'ko';
+  }
+
+  function langName() {
+    return COPY[lang()].langName;
   }
 
   function digits(value) {
@@ -216,7 +258,7 @@
       put('email', addr);
       put('_replyto', addr);
     }
-    put('언어', lang() === 'en' ? 'English' : '한국어');
+    put('언어', langName());
     put('보낸 페이지', window.location.href);
     return body;
   }
@@ -274,7 +316,7 @@
       var formName = opts.type === 'register' ? '통역사 등록' : '통역 요청';
       /* 통역사 등록은 서버에서 등록 안내용 확인 메일을 보내도록 사이트 키를 따로 쓴다 */
       var siteKey = opts.type === 'register' ? 'localinterp-register' : 'localinterp';
-      Intake.send(siteKey, formName, Intake.collect(form, { '언어': lang() === 'en' ? 'English' : '한국어' })).then(function (ok) {
+      Intake.send(siteKey, formName, Intake.collect(form, { '언어': langName() })).then(function (ok) {
         if (timer) { window.clearTimeout(timer); }
         if (!ok) { throw new Error('submit_failed'); }
         return true;
@@ -307,6 +349,8 @@
     var country = params.get('region') || '';
     var city = params.get('city') || '';
     var langPair = params.get('lang') || '';
+    /* ?lang=ko|en|ja|zh 는 화면 언어 파라미터이므로 언어쌍 프리필에서 제외한다 */
+    if (langPair === 'ko' || langPair === 'en' || langPair === 'ja' || langPair === 'zh') { langPair = ''; }
     var field = params.get('field') || '';
     var filled = false;
 
@@ -325,8 +369,21 @@
     }
 
     var parts = langPair.split('·').filter(Boolean);
+    var hasKo = parts.indexOf('한국어') !== -1;
     var others = parts.filter(function (item) { return item !== '한국어'; });
-    var pair = others.length ? '한국어 ↔ ' + others.join('·') : parts.join('·');
+    var pair = hasKo ? (others.length ? '한국어 ↔ ' + others.join('·') : '한국어') : parts.join('·');
+    /* JA/ZH 화면에서는 언어 이름을 해당 언어로 바꿔 보여 준다 */
+    var ui = window.LI_I18N && window.LI_I18N.get();
+    var RD = window.LI_ROSTER_I18N && window.LI_ROSTER_I18N[ui];
+    if (RD && RD.langs && pair) {
+      pair = pair.split('·').map(function (item) {
+        var t = item.trim();
+        if (t.indexOf('↔') !== -1) {
+          return t.split('↔').map(function (x) { return RD.langs[x.trim()] || x.trim(); }).join(' ↔ ');
+        }
+        return RD.langs[t] || t;
+      }).join('·');
+    }
 
     setSelect('r-country', country);
     setInput('r-city', city);
@@ -342,14 +399,13 @@
   })();
 
   /* keep menu aria label in sync with language */
-  document.addEventListener('li:lang', function (e) {
+  document.addEventListener('li:lang', function () {
     Array.prototype.forEach.call(document.querySelectorAll('.form-status'), function (el) {
       el.textContent = '';
       el.classList.remove('is-error');
     });
     if (!toggle || !header) { return; }
     var open = header.classList.contains('is-open');
-    var en = e.detail && e.detail.lang === 'en';
-    toggle.setAttribute('aria-label', open ? (en ? 'Close menu' : '메뉴 닫기') : (en ? 'Open menu' : '메뉴 열기'));
+    toggle.setAttribute('aria-label', menuLabel(open));
   });
 })();

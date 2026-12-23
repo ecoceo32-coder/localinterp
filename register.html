@@ -8,9 +8,17 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="글로벌씨엔에스">
 <link rel="canonical" href="https://localinterp.com/register.html">
+<link rel="alternate" hreflang="ko" href="https://localinterp.com/register.html">
+<link rel="alternate" hreflang="en" href="https://localinterp.com/register.html?lang=en">
+<link rel="alternate" hreflang="ja" href="https://localinterp.com/register.html?lang=ja">
+<link rel="alternate" hreflang="zh-Hans" href="https://localinterp.com/register.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://localinterp.com/register.html">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:site_name" content="LOCAL INTERP 로컬인터프">
 <meta property="og:url" content="https://localinterp.com/register.html">
 <meta property="og:title" content="통역사 무료 등록 | 로컬인터프 LOCAL INTERP">
@@ -23,7 +31,8 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261224a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/styles.css?v=20261224b">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -55,8 +64,10 @@
     </nav>
     <div class="header-tools">
       <div class="lang-toggle" role="group" aria-label="언어 선택 / Language">
-        <button type="button" data-lang-btn="ko" aria-pressed="true">KO</button>
-        <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-btn="ko" aria-pressed="true" lang="ko">KO</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+        <button type="button" data-lang-btn="ja" aria-pressed="false" lang="ja">JA</button>
+        <button type="button" data-lang-btn="zh" aria-pressed="false" lang="zh">ZH</button>
       </div>
       <a class="header-cta" href="#register-form" data-i18n="register.header.cta">무료 등록</a>
       <button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="primary-nav" id="menu-toggle" data-i18n-aria="menu.aria"><span aria-hidden="true"></span></button>
@@ -71,7 +82,7 @@
         <p class="crumbs"><a href="./" data-i18n="crumb.home">홈</a> <span aria-hidden="true">/</span> <span data-i18n="crumb.register">통역사 등록</span></p>
         <p class="kicker" data-i18n="reghero.kicker">For interpreters</p>
         <h1 data-i18n="reghero.h1">통역사 무료 등록</h1>
-        <p data-i18n="reghero.p">활동하는 도시와 언어만 알려 주세요. 창립 멤버 200명에게는 수수료 0원과 공식 인증 배지 우선 부여 혜택이 있습니다. 등록은 무료이고, 기본 3시간과 추가 1시간 희망 요금을 직접 정합니다.</p>
+        <p data-i18n="reghero.p">활동하는 도시와 언어만 알려 주세요. 어느 나라에서 활동하든 모국어에 가까운 언어로 등록할 수 있습니다. 창립 멤버 200명에게는 수수료 0원과 공식 인증 배지 우선 부여 혜택이 있습니다. 등록은 무료이고, 기본 3시간과 추가 1시간 희망 요금을 직접 정합니다.</p>
       </div>
       <div class="hero-media">
         <figure class="hero-figure">
@@ -140,13 +151,13 @@
           </picture>
         </div>
         <div>
-          <h3>등록한 다음, 이런 현장에서 일합니다</h3>
-          <p>전시회 부스, 바이어 미팅, 공장 실사처럼 하루 단위로 끝나는 현장부터 여러 도시를 도는 일정까지 이어집니다. 일정이 맞지 않으면 거절해도 불이익이 없습니다.</p>
+          <h3 data-i18n="regscene.h3">등록한 다음, 이런 현장에서 일합니다</h3>
+          <p data-i18n="regscene.p">전시회 부스, 바이어 미팅, 공장 실사처럼 하루 단위로 끝나는 현장부터 여러 도시를 도는 일정까지 이어집니다. 일정이 맞지 않으면 거절해도 불이익이 없습니다.</p>
           <ul>
-            <li>전시회·박람회 부스 응대와 바이어 상담</li>
-            <li>비즈니스 출장 동행과 미팅 통역</li>
-            <li>공장·현장 실사, 기술 용어 통역</li>
-            <li>화상·전화 원격 통역</li>
+            <li data-i18n="regscene.li1">전시회·박람회 부스 응대와 바이어 상담</li>
+            <li data-i18n="regscene.li2">비즈니스 출장 동행과 미팅 통역</li>
+            <li data-i18n="regscene.li3">공장·현장 실사, 기술 용어 통역</li>
+            <li data-i18n="regscene.li4">화상·전화 원격 통역</li>
           </ul>
         </div>
       </div>
@@ -182,7 +193,7 @@
             </div>
             <div class="field">
               <label for="g-phone" data-i18n="gform.phone">연락처 <span class="req">필수</span></label>
-              <input id="g-phone" name="연락처" type="text" autocomplete="tel" placeholder="전화·카카오톡·WhatsApp ID" required>
+              <input id="g-phone" name="연락처" type="text" autocomplete="tel" placeholder="전화번호 또는 WhatsApp ID" required>
               <p class="error" data-i18n="err.required">필수 항목입니다.</p>
             </div>
             <div class="field">
@@ -329,8 +340,8 @@
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=20261224a" defer></script>
-<script src="assets/intake.js?v=20261224a" defer></script>
-<script src="assets/main.js?v=20261224a" defer></script>
+<script src="assets/i18n.js?v=20261224b" defer></script>
+<script src="assets/intake.js?v=20261224b" defer></script>
+<script src="assets/main.js?v=20261224b" defer></script>
 </body>
 </html>

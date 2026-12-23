@@ -199,6 +199,69 @@
     return COPY[lang()].langName;
   }
 
+  /* Shared intake field keys stay in their canonical Korean form (the form controls' name attributes)
+     in every language, so the sheet gets the same columns whichever language the visitor used.
+     Mirrors assets/intake.js collect(): standard keys 이름·이메일·연락처·문의 내용 are lifted out first. */
+  var NAME_KEY_RE = /이름|성함|담당자|신청자/;
+  var EMAIL_KEY_RE = /이메일|메일/;
+  var PHONE_KEY_RE = /연락처|휴대폰|전화/;
+  var MSG_KEY_RE = /문의|내용|요청|메모|상세|궁금|고민/;
+
+  function collectCanonical(form, extra) {
+    var items = [];
+    Array.prototype.forEach.call(form.elements, function (el) {
+      var name = el.name || '';
+      if (!name || name.charAt(0) === '_') { return; }
+      if (name === 'site' || name === 'form' || name === 'page') { return; }
+      if (el.type === 'checkbox' || el.type === 'password' || el.type === 'file' || el.type === 'submit' || el.type === 'button') { return; }
+      if (el.type === 'hidden' && (name === 'email' || name === 'subject')) { return; }
+      var val = String(el.value == null ? '' : el.value).replace(/\s+/g, ' ').trim();
+      if (!val) { return; }
+      items.push([name, val]);
+    });
+
+    var used = {};
+    function take(re) {
+      for (var i = 0; i < items.length; i++) {
+        if (used[i]) { continue; }
+        if (re.test(items[i][0])) { used[i] = 1; return items[i][1]; }
+      }
+      return '';
+    }
+
+    var out = {};
+    var nameVal = take(NAME_KEY_RE);
+    var emailVal = take(EMAIL_KEY_RE);
+    var phoneVal = take(PHONE_KEY_RE);
+    var message = take(MSG_KEY_RE);
+    if (nameVal) { out['이름'] = nameVal; }
+    if (emailVal) { out['이메일'] = emailVal; }
+    if (phoneVal) { out['연락처'] = phoneVal; }
+    if (!message) {
+      var summary = [];
+      items.forEach(function (it, i) {
+        if (used[i] || summary.length >= 4) { return; }
+        used[i] = 1;
+        summary.push(it[0] + ': ' + it[1]);
+      });
+      message = summary.join(' · ');
+    }
+    if (message) { out['문의 내용'] = message; }
+    items.forEach(function (it, i) {
+      if (used[i]) { return; }
+      var key = it[0];
+      if (Object.prototype.hasOwnProperty.call(out, key)) { key = key + ' (' + i + ')'; }
+      out[key] = it[1];
+    });
+    if (extra) {
+      Object.keys(extra).forEach(function (k) {
+        var v = String(extra[k] == null ? '' : extra[k]).replace(/\s+/g, ' ').trim();
+        if (v) { out[k] = v; }
+      });
+    }
+    return out;
+  }
+
   function digits(value) {
     return String(value || '').replace(/[^0-9]/g, '');
   }
@@ -316,7 +379,7 @@
       var formName = opts.type === 'register' ? '통역사 등록' : '통역 요청';
       /* 통역사 등록은 서버에서 등록 안내용 확인 메일을 보내도록 사이트 키를 따로 쓴다 */
       var siteKey = opts.type === 'register' ? 'localinterp-register' : 'localinterp';
-      Intake.send(siteKey, formName, Intake.collect(form, { '언어': langName() })).then(function (ok) {
+      Intake.send(siteKey, formName, collectCanonical(form, { '언어': langName() })).then(function (ok) {
         if (timer) { window.clearTimeout(timer); }
         if (!ok) { throw new Error('submit_failed'); }
         return true;

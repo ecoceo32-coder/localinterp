@@ -55,6 +55,7 @@ LOCALINTERP_ROOT=<저장소 경로> python3 make_assets.py    # OG 이미지·�
 
 ## 배포 이력
 
+- 2026-12-24: Global CNS 패밀리 CI 보정본 적용 — `CNS | LOCAL INTERPRETER` 헤더·푸터 로고를 글자 속공간 매트 제거·`COMMUNICATION & SERVICE` 선명한 흰색 보정본으로 교체, 히어로 하단·푸터의 흰 박스 구 `글로벌번역 Global Translation` 로고를 `CNS | GLOBAL TRANS` 다크 투명 락업으로 교체(14개 HTML), CSS·이미지 `?v=20261224k` 캐시 버스팅.
 - 2026-12-24: 요금제 개편 — 크레딧·패스 예정 카드 삭제, 「기본 3시간 · 추가 1시간 요금제」와 후보 3인 3단계(견적 신청 → 후보 3인 제안 → 선택·확정) 안내로 교체. register.html에 통화 단위·기본 3시간 희망 요금·추가 1시간당 희망 요금 필드 추가, roster.html 상단·FAQ에 동일 요금 기준 안내.
 - 2026-12-15: 통역사 현황 공개 전환 — DB 104명(21개국·47개 도시·21개 언어) 반영, 국가 탭·도시·언어 필터 가독성 개선, `robots` index/follow, 메뉴·푸터·sitemap·llms.txt 링크 복원
 
@@ -73,7 +74,7 @@ LOCALINTERP_ROOT=<저장소 경로> python3 make_assets.py    # OG 이미지·�
 ## 디자인 리뉴얼·블로그 (2026-12-12)
 
 - 톤: 화이트·코발트(`--cobalt #1f5bd8`)·네이비. 카드 반경 20px, 여백 100px, 본문 `word-break: keep-all`.
-- 브랜드: `globaltrans.co.kr`의 글로벌번역 로고(`assets/img/globaltrans-logo.png` 1x/2x/3x)를 헤더·히어로·푸터에 결합.
+- 브랜드: Global CNS 패밀리 CI — 헤더·푸터 `CNS | LOCAL INTERPRETER` 락업(`assets/img/cns_local_interpreter_dark.png`), 히어로 하단·푸터 `CNS | GLOBAL TRANS` 락업(`assets/img/cns_global_trans_dark.png`, 다크 배경용 투명 PNG)을 결합. 2026-12-24 구 글로벌번역 화이트박스 로고 교체.
 - 이미지: `assets/img/exhibition-*`(전시 부스), `headset-*`(원격 통역), `meeting-*`(비즈니스 미팅). 각각 JPEG+WebP 640/1000/1298(1600) 3종. OG는 `assets/img/og-localinterp.jpg`.
 - 홈 섹션: 히어로(4:3 비주얼 + 현지 시각 카드 + 3장 자동 전환) → 지표 → 현장(파노라마+2카드) → 서비스 → 거점 → 진행 → 요금 → 블로그 → 등록 밴드 → 의뢰 폼 → FAQ.
 - 블로그: `blog/index.html` + 실무 아티클 3편. 각 글에 `BlogPosting`·`FAQPage`·`BreadcrumbList` JSON-LD, 표, 체크리스트, 영문 요약. 내비게이션 `블로그`(EN `Blog`).

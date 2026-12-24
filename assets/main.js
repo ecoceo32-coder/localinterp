@@ -1,4 +1,4 @@
-/* LOCAL INTERP (로컬인터프) — site behaviour */
+/* LOCAL INTERPRETER (로컬인터프) — site behaviour */
 (function () {
   'use strict';
 

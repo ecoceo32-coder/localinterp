@@ -1,7 +1,7 @@
-# LOCAL INTERP (로컬인터프)
+# LOCAL INTERPRETER (로컬인터프)
 
 > 해외 현지 통역을 전 세계 18개 도시에서 직접 연결하는 매칭 서비스. 검증된 현지 통역사를 기업 의뢰에 연결합니다.
-> LOCAL INTERP connects companies with verified local interpreters in 18 cities worldwide.
+> LOCAL INTERPRETER connects companies with verified local interpreters in 18 cities worldwide.
 
 - 운영사: 글로벌씨엔에스 (대표 정주필, 사업자등록번호 211-08-02448, 통신판매업신고 제 2012-서울서초-1425호)
 - 주소: 서울시 서초구 강남대로 365, 1709호

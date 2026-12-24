@@ -1,4 +1,4 @@
-# LOCAL INTERP (로컬인터프) — 공식 홈페이지
+# LOCAL INTERPRETER (로컬인터프) — 공식 홈페이지
 
 해외 현지 통역 매칭 서비스 로컬인터프의 공식 홈페이지입니다.
 운영사: 글로벌씨엔에스 (대표 정주필, 사업자등록번호 211-08-02448)
@@ -23,7 +23,7 @@
 | 폼 | 사이트 키 | 관리자 알림 | 신청자 확인 메일 |
 |---|---|---|---|
 | 로컬인터프 기업 통역 의뢰 | `localinterp` | info@localinterp.com (cc ecoceo32@gmail.com) | 의뢰자용 — 견적·통역사 매칭 안내 |
-| 로컬인터프 통역사 무료 등록 | `localinterp-register` | info@localinterp.com (cc ecoceo32@gmail.com) | 통역사 등록 안내 (명의 `LOCAL INTERP (로컬인터프) · 글로벌씨엔에스`) |
+| 로컬인터프 통역사 무료 등록 | `localinterp-register` | info@localinterp.com (cc ecoceo32@gmail.com) | 통역사 등록 안내 (명의 `LOCAL INTERPRETER (로컬인터프) · 글로벌씨엔에스`) |
 
 - 두 폼 모두 `assets/intake.js`가 공용 웹앱 `홈페이지 통합 접수 웹앱`(서버 코드 사본 `work/form-intake/Code.gs`)으로 JSON POST 한다. 2026-12-14에 FormSubmit에서 전환했다.
 - 사이트 키에 따라 명의·알림 주소·확인 메일 문구가 갈린다. 옛 페이지(캐시)가 `localinterp` + form `통역사 등록`으로 보내도 서버가 `localinterp-register`로 돌려 받는다.

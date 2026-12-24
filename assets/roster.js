@@ -1,4 +1,4 @@
-/* LOCAL INTERP (로컬인터프) — 통역사 현황 필터·검색·국가 가이드 (KO/EN/JA/ZH) */
+/* LOCAL INTERPRETER (로컬인터프) — 통역사 현황 필터·검색·국가 가이드 (KO/EN/JA/ZH) */
 (function () {
   'use strict';
 

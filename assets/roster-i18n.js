@@ -1,4 +1,4 @@
-/* LOCAL INTERP — roster JA/ZH labels dictionary (countries, cities, languages, tags, FAQ, guides) */
+/* LOCAL INTERPRETER — roster JA/ZH labels dictionary (countries, cities, languages, tags, FAQ, guides) */
 window.LI_ROSTER_I18N = {
  "ja": {
   "countries": {

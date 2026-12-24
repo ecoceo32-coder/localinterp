@@ -15,6 +15,9 @@
   --accent-700: #A83F18;
   --accent-050: #FDF2EE;
   --accent-100: #F8DCD0;
+  --blue: #1428A0;
+  --blue-050: #EEF1FB;
+  --blue-300: #4E68D8;
   --cobalt: var(--accent);
   --cobalt-600: var(--accent-600);
   --cobalt-700: var(--accent-700);
@@ -73,7 +76,7 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.26; letter-spacing: -0.038em; font-we
 p { margin: 0; }
 ul, ol { margin: 0; padding: 0; }
 li { list-style: none; }
-::selection { background: var(--cobalt-100); color: var(--ink); }
+::selection { background: #DCE2F7; color: var(--ink); }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
 
 .skip {
@@ -496,7 +499,7 @@ li { list-style: none; }
 .faq details[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
 .faq p { padding: 0 0 20px; font-size: .91rem; color: var(--muted); line-height: 1.76; }
 .faq p a { color: var(--cobalt-600); text-decoration: underline; text-underline-offset: 2px; }
-.faq-group { margin-top: 34px; font-size: .74rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2); }
+.faq-group { margin-top: 34px; font-size: .74rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
 .faq-group:first-of-type { margin-top: 30px; }
 
 /* ---------- page hero (sub pages) ---------- */
@@ -586,6 +589,7 @@ li { list-style: none; }
 .footer-top { display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .footer-brand { color: #fff; }
 .footer-by { margin-top: 8px; font-size: .73rem; letter-spacing: .05em; color: rgba(255, 255, 255, .48); }
+.footer-by::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 1px; background: var(--blue-300); margin-right: 6px; vertical-align: 1px; }
 .footer-partner { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 7px 12px; border-radius: 10px; background: #fff; }
 .footer-partner img { height: 18px; width: auto; }
 .footer-partner span { font-size: .68rem; font-weight: 700; letter-spacing: .06em; color: #4B5563; }

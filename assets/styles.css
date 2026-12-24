@@ -105,6 +105,7 @@ li { list-style: none; }
 }
 .brand-mark svg { width: 20px; height: 20px; }
 .brand-partner { display: block; height: 26px; width: auto; flex: 0 0 auto; background: #fff; border-radius: 5px; }
+.brand-ci { display: block; height: 36px; width: auto; flex: 0 0 auto; }
 .brand-sep { display: block; width: 1px; height: 26px; background: rgba(255, 255, 255, .22); flex: 0 0 auto; }
 .brand-text {
   font-size: .92rem; font-weight: 800; letter-spacing: .06em; line-height: 1.05;
@@ -584,6 +585,7 @@ li { list-style: none; }
 .site-footer { background: #1B1E23; color: rgba(255, 255, 255, .6); padding: 58px 0 34px; border-top: 1px solid rgba(255, 255, 255, .08); }
 .footer-top { display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .footer-brand { color: #fff; }
+.footer-by { margin-top: 8px; font-size: .73rem; letter-spacing: .05em; color: rgba(255, 255, 255, .48); }
 .footer-partner { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 7px 12px; border-radius: 10px; background: #fff; }
 .footer-partner img { height: 18px; width: auto; }
 .footer-partner span { font-size: .68rem; font-weight: 700; letter-spacing: .06em; color: #4B5563; }
@@ -745,6 +747,7 @@ li { list-style: none; }
   .nav { gap: 11px; font-size: .82rem; }
   .header-inner { gap: 14px; }
   .brand-partner { height: 21px; }
+  .brand-ci { height: 31px; }
   .brand-text { font-size: .9rem; }
   .lang-toggle button { min-width: 32px; padding: 5px 5px; font-size: .68rem; }
   .header-cta { padding: 10px 15px; font-size: .85rem; }
@@ -802,6 +805,7 @@ li { list-style: none; }
   .header-inner { height: 66px; gap: 10px; }
   .brand { gap: 9px; }
   .brand-partner { height: 19px; }
+  .brand-ci { height: 28px; }
   .brand-sep { height: 20px; }
   .brand-text { font-size: .86rem; letter-spacing: .05em; }
   .brand-text small { display: none; }
@@ -1066,9 +1070,13 @@ html[lang="en"] .nav a, html[lang="en"] .footer-nav a { white-space: nowrap; }
 }
 @media (max-width: 560px) {
   .brand-partner, .brand-sep { display: none; }
+  .brand { gap: 7px; }
+  .brand-ci { height: 26px; }
 }
 @media (max-width: 420px) {
-  .brand-text { font-size: .76rem; letter-spacing: .03em; }
-  .lang-toggle button { min-width: 32px; }
-  .header-tools { gap: 6px; }
+  .brand-text { font-size: .73rem; letter-spacing: .02em; }
+  .brand-ci { height: 24px; }
+  .lang-toggle button { min-width: 30px; }
+  .header-tools { gap: 5px; }
+  .header-inner { gap: 6px; }
 }

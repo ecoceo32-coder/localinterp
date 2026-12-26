@@ -824,7 +824,7 @@ function openOrder(id){
   h += '<div class="field"><label>파트너 원가</label><div class="row"><select id="oeCostCur" style="flex:0 0 84px">'+curOpts(x.costCur||'KRW')+'</select><input id="oeCost" type="number" min="0" step="1000" value="'+(x.cost||0)+'" style="flex:1"></div></div>';
   h += '<div class="field"><label>파트너 원가 메모</label><input id="oeCostNote" type="text" value="'+esc(x.costNote||'')+'"></div>';
   h += '<div class="field"><label>레퍼럴</label><select id="oeRef">'+Object.keys(REF_TYPES).map(function(k){return '<option value="'+k+'"'+((x.refType||'none')===k?' selected':'')+'>'+esc(REF_TYPES[k].label)+'</option>';}).join('')+'</select></div>';
-  h += '<div class="field"><label>추천인 / 코드</label><input id="oeRefName" type="text" placeholder="예: 문수진 · LI-ES-..." value="'+esc(x.refName||'')+'"></div>';
+  h += '<div class="field"><label>추천인 / 코드</label><input id="oeRefName" type="text" placeholder="예: 추천인 이름 · LI-ES-XXXX" value="'+esc(x.refName||'')+'"></div>';
   h += '<div class="field"><label>레퍼럴 코드</label><input id="oeRefCode" type="text" value="'+esc(x.refCode||'')+'"></div>';
   h += '<div class="field"><label>단계 '+(paid?'(결제 OK 후 — 5~7단계)':'(자동 준비 구간 — 1~4단계)')+'</label><select id="oeStage">'+stagesAllowed.map(function(s){return '<option value="'+s.k+'"'+(x.stage===s.k?' selected':'')+'>'+esc(s.n)+' ('+esc(s.en)+')</option>';}).join('')+'</select></div>';
   h += '</div>';

@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 
+# 관리자 콘솔 · 검색 차단
+Disallow: /admin/
+
 # LOCAL INTERPRETER (로컬인터프) — 해외 현지 통역 매칭
 Sitemap: https://localinterp.com/sitemap.xml
 

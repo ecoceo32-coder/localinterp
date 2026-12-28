@@ -538,7 +538,7 @@
       <div class="form-card reveal">
         <form id="request-form" action="#" method="post" novalidate>
           <h3 data-i18n="reqform.h3">기업 통역 의뢰서</h3>
-          <p class="form-hint" data-i18n="reqform.hint">필수 항목 5개만 입력해도 접수됩니다. 나머지는 담당자가 확인하며 채워 드립니다.</p>
+          <p class="form-hint" data-i18n="reqform.hint">필수 항목만 입력해도 접수됩니다. 전화번호는 선택 항목이라 이메일만으로도 접수할 수 있습니다. 나머지는 담당자가 확인하며 채워 드립니다.</p>
           <p class="prefill-note" id="request-prefill" hidden><span data-i18n="reqform.prefill">선택하신 국가·도시·언어가 아래에 입력되었습니다. 일정만 추가해 주세요.</span></p>
           <div class="field-grid">
             <div class="field">
@@ -552,8 +552,8 @@
               <p class="error" data-i18n="err.required">필수 항목입니다.</p>
             </div>
             <div class="field">
-              <label for="r-phone" data-i18n="reqform.phone">연락처 <span class="req">필수</span></label>
-              <input id="r-phone" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="국가번호 포함 연락처" required>
+              <label for="r-phone" data-i18n="reqform.phone">연락처 / 전화번호 <span class="opt">선택</span></label>
+              <input id="r-phone" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="국가번호 포함 연락처">
               <p class="error" data-i18n="err.phone">연락처를 확인해 주세요.</p>
             </div>
             <div class="field">
@@ -732,7 +732,7 @@
   </div>
 </footer>
 
-<script src="assets/i18n.js?v=20261224j" defer></script>
+<script src="assets/i18n.js?v=20261229a" defer></script>
 <script src="assets/intake.js?v=20261224j" defer></script>
 <script src="assets/main.js?v=20261224j" defer></script>
 </body>

@@ -99,6 +99,8 @@ https://localinterp.com/roster.html 은 현재 등록·검증이 끝난 현지 �
 - 행사장에서 통역이 안 들리는 이유 — 동시통역 부스·수신기·채널, 의뢰 전에 정할 것: https://localinterp.com/blog/simultaneous-interpreting-booth-equipment-guide.html
   - 동시통역·순차통역·속삭임·원격 방식 비교, 부스형 동시통역 장비 구성(통역 부스·콘솔·송신기·수신기·채널), 통역사 2인 1조 교대와 부스 위치·음향 연결, 현장 확인 체크리스트, 장비 준비 주체와 비용 항목(기본 3시간+추가 1시간, 취소·환불 기준), 당일·사후 확인, FAQ 5문항.
 - 폴란드 법인 설립 첫 3개월 — 현지 통역과 함께 넘는 언어·정착 장벽: https://localinterp.com/blog/poland-incorporation-interpreter-settling-in.html
+- CES 2027 10개국 부스 가이드 — 3,791개사 무료 PDF 10종(한국어·English·简体中文·繁體中文·日本語·Français·Deutsch·Türkçe)과 홀별 지도·참가사 검색 허브: https://localinterp.com/blog/ces-2027-10-country-booth-guide.html
+  - CES 2027(2027-01-06~09, 라스베이거스) 10개국 참가 기업 3,791개사(미국 1,263·중국 1,121·한국 721·대만 140·일본 124·프랑스 123·홍콩 121·캐나다 70·독일 55·튀르키예 53)의 홀·부스 번호를 나라별 현지 언어판 PDF로 무료 배포. 모든 PDF 다운로드 링크와 홀별 지도·검색: https://expomate.co.kr/ces2027-map/
   - 폴란드 법인 설립 첫 달(공증인·KRS 등기·CRBR), 둘째 달(은행·세무·임대), 셋째 달(첫 바이어·현지 채용)에서 통역이 필요한 장면과 통역사에게 미리 넘길 자료, 초기 정착 체크리스트, 언어·문화 차이로 생기는 대표 실수, FAQ. 바르샤바 등 폴란드 도시는 거점 목록에 없어 문의 시 현지 통역사 확보 가능 여부를 확인해 회신.
 
 ## 자주 묻는 질문 (요약)

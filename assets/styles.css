@@ -573,8 +573,6 @@ li { list-style: none; }
 .site-footer { background: #1B1E23; color: rgba(255, 255, 255, .6); padding: 58px 0 34px; border-top: 1px solid rgba(255, 255, 255, .08); }
 .footer-top { display: flex; flex-wrap: wrap; gap: 26px; justify-content: space-between; padding-bottom: 30px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .footer-brand { color: #fff; }
-.footer-partner { display: inline-flex; align-items: center; margin-top: 18px; }
-.footer-partner img { height: 26px; width: auto; display: block; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: .87rem; }
 .footer-nav a:hover { color: #fff; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-size: .81rem; color: rgba(255, 255, 255, .48); }

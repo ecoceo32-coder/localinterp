@@ -101,7 +101,6 @@ li { list-style: none; }
 /* brand lockup: Global CNS family CI (CNS | LOCAL INTERPRETER) */
 .brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 .brand-ci { display: block; height: 44px; width: auto; flex: 0 0 auto; }
-.brand-kr { font-size: .76rem; font-weight: 650; letter-spacing: .14em; color: rgba(255, 255, 255, .55); white-space: nowrap; }
 
 .nav { display: flex; align-items: center; gap: 16px; margin-left: auto; font-size: .86rem; font-weight: 600; }
 .nav a { position: relative; color: rgba(255, 255, 255, .72); padding: 6px 0; transition: color .16s; white-space: nowrap; }
@@ -1048,7 +1047,6 @@ html[lang="en"] .nav a, html[lang="en"] .footer-nav a { white-space: nowrap; }
 @media (max-width: 560px) {
   .brand { gap: 7px; }
   .brand-ci { height: 34px; }
-  .brand-kr { display: none; }
 }
 @media (max-width: 420px) {
   .brand-ci { height: 32px; }
